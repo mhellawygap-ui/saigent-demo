@@ -1088,12 +1088,12 @@ tbody tr:hover .ract .btn{opacity:1}
     });
 
     var mailboxes = [
-      { id: 'mb_1', address: 'anna.reid@bayantech-team.com', domain: 'bayantech-team.com', pool: 'shared-eu', warmup: 'complete', day: 62, cap: 45, sent_today: 31, reputation: 94, bounce: 1.1, status: 'active' },
-      { id: 'mb_2', address: 'm.saleh@bayantech-team.com', domain: 'bayantech-team.com', pool: 'shared-eu', warmup: 'complete', day: 62, cap: 45, sent_today: 28, reputation: 96, bounce: 0.8, status: 'active' },
-      { id: 'mb_3', address: 'sales@bayantech-reach.com', domain: 'bayantech-reach.com', pool: 'shared-eu', warmup: 'complete', day: 41, cap: 40, sent_today: 22, reputation: 91, bounce: 1.9, status: 'active' },
-      { id: 'mb_4', address: 'omar@bayantech-gulf.com', domain: 'bayantech-gulf.com', pool: 'gcc', warmup: 'ramping', day: 19, cap: 25, sent_today: 14, reputation: 88, bounce: 1.4, status: 'active' },
-      { id: 'mb_5', address: 'noura@bayantech-gulf.com', domain: 'bayantech-gulf.com', pool: 'gcc', warmup: 'warming', day: 8, cap: 0, sent_today: 0, reputation: 72, bounce: 0, status: 'warming' },
-      { id: 'mb_6', address: 'hello@bayantech-connect.com', domain: 'bayantech-connect.com', pool: 'shared-us', warmup: 'complete', day: 88, cap: 50, sent_today: 47, reputation: 79, bounce: 3.4, status: 'paused' }
+      { id: 'mb_1', sender_id: 'snd_1', address: 'anna.reid@bayantech-team.com', domain: 'bayantech-team.com', pool: 'shared-eu', warmup: 'complete', day: 62, cap: 45, sent_today: 31, reputation: 94, bounce: 1.1, status: 'active' },
+      { id: 'mb_2', sender_id: 'snd_2', address: 'm.saleh@bayantech-team.com', domain: 'bayantech-team.com', pool: 'shared-eu', warmup: 'complete', day: 62, cap: 45, sent_today: 28, reputation: 96, bounce: 0.8, status: 'active' },
+      { id: 'mb_3', sender_id: 'snd_1', address: 'sales@bayantech-reach.com', domain: 'bayantech-reach.com', pool: 'shared-eu', warmup: 'complete', day: 41, cap: 40, sent_today: 22, reputation: 91, bounce: 1.9, status: 'active' },
+      { id: 'mb_4', sender_id: 'snd_3', address: 'omar@bayantech-gulf.com', domain: 'bayantech-gulf.com', pool: 'gcc', warmup: 'ramping', day: 19, cap: 25, sent_today: 14, reputation: 88, bounce: 1.4, status: 'active' },
+      { id: 'mb_5', sender_id: 'snd_4', address: 'noura@bayantech-gulf.com', domain: 'bayantech-gulf.com', pool: 'gcc', warmup: 'warming', day: 8, cap: 0, sent_today: 0, reputation: 72, bounce: 0, status: 'warming' },
+      { id: 'mb_6', sender_id: 'snd_5', address: 'hello@bayantech-connect.com', domain: 'bayantech-connect.com', pool: 'shared-us', warmup: 'complete', day: 88, cap: 50, sent_today: 47, reputation: 79, bounce: 3.4, status: 'paused' }
     ];
 
     var providers = [
@@ -1389,6 +1389,19 @@ tbody tr:hover .ract .btn{opacity:1}
     org: F.org, users: F.users, icps: F.icps,
     companies: F.companies, contacts: F.contacts,
     mailboxes: F.mailboxes, providers: F.providers, prompts: F.prompts,
+    senders: [
+      { id: 'snd_1', name: 'Anna Reid', title: 'Partnerships, Bayantech', calendar_link: 'cal.bayantech.com/anna', region: 'Europe', is_default: true,
+        signature: 'Anna Reid\nPartnerships, Bayantech\nBayantech Ltd · 1 Example Street, London' },
+      { id: 'snd_2', name: 'Mohamed Saleh', title: 'Account Director, Europe', calendar_link: 'cal.bayantech.com/mohamed', region: 'Europe', is_default: false,
+        signature: 'Mohamed Saleh\nAccount Director, Europe · Bayantech' },
+      { id: 'snd_3', name: 'Omar Khalil', title: 'Head of GCC Partnerships', calendar_link: 'cal.bayantech.com/omar', region: 'Gulf', is_default: false,
+        signature: 'Omar Khalil\nHead of GCC Partnerships · Bayantech' },
+      { id: 'snd_4', name: 'Noura Al-Mansoori', title: 'Client Partner, GCC', calendar_link: 'cal.bayantech.com/noura', region: 'Gulf', is_default: false,
+        signature: 'Noura Al-Mansoori\nClient Partner, GCC · Bayantech' },
+      { id: 'snd_5', name: 'Bayantech Team', title: 'Client Services', calendar_link: 'cal.bayantech.com/team', region: 'Americas', is_default: false,
+        signature: 'The Bayantech Team\nClient Services' }
+    ],
+    sending: { window_start: '08:00', window_end: '17:00', timezone: 'recipient', weekdays: 'auto', min_gap: 6, per_mailbox_cap: 50, track_opens: false, plain_text: true },
     lists: [], runs: [], campaigns: [], messages: [], events: [], replies: [],
     ledger: [], suppression: [], imports: [], notifications: [], audit: [],
     apiKeys: [
@@ -2340,6 +2353,45 @@ tbody tr:hover .ract .btn{opacity:1}
       var m = S.mailboxes.filter(function (x) { return x.id === mid; })[0];
       m.status = m.status === 'active' ? 'paused' : 'active';
       audit('mailbox.' + m.status, m.address);
+      return Promise.resolve(clone(m));
+    },
+    senders: function () { return Promise.resolve(clone(S.senders)); },
+    saveSender: function (snd) {
+      var cur = S.senders.filter(function (x) { return x.id === snd.id; })[0];
+      if (cur) Object.keys(snd).forEach(function (k) { cur[k] = snd[k]; });
+      else { cur = snd; cur.id = id('snd'); cur.is_default = !S.senders.length; S.senders.push(cur); }
+      if (cur.is_default) { S.org.sender_name = cur.name; S.org.sender_title = cur.title; S.org.calendar_link = cur.calendar_link; }
+      audit(snd.id ? 'sender.update' : 'sender.create', cur.name);
+      return Promise.resolve(clone(cur));
+    },
+    setDefaultSender: function (sid) {
+      S.senders.forEach(function (x) { x.is_default = x.id === sid; });
+      var d = S.senders.filter(function (x) { return x.is_default; })[0];
+      S.org.sender_name = d.name; S.org.sender_title = d.title; S.org.calendar_link = d.calendar_link;
+      audit('sender.default', d.name);
+      return Promise.resolve(clone(d));
+    },
+    removeSender: function (sid) {
+      var d = S.senders.filter(function (x) { return x.id === sid; })[0];
+      if (!d || d.is_default) return Promise.reject(new Error('The default sender cannot be removed'));
+      if (S.mailboxes.some(function (m) { return m.sender_id === sid; })) return Promise.reject(new Error('Reassign this sender\'s mailboxes first'));
+      S.senders = S.senders.filter(function (x) { return x.id !== sid; });
+      audit('sender.remove', d.name);
+      return Promise.resolve(true);
+    },
+    addMailbox: function (mb) {
+      var m = {
+        id: id('mb'), sender_id: mb.sender_id, address: mb.address, domain: mb.address.split('@')[1], pool: mb.pool,
+        warmup: 'warming', day: 0, cap: 0, sent_today: 0, reputation: 70, bounce: 0, status: 'warming', source: mb.source
+      };
+      S.mailboxes.push(m);
+      audit('mailbox.add', m.address, mb.source);
+      return Promise.resolve(clone(m));
+    },
+    updateMailbox: function (mid, patch) {
+      var m = S.mailboxes.filter(function (x) { return x.id === mid; })[0];
+      Object.keys(patch).forEach(function (k) { m[k] = patch[k]; });
+      audit('mailbox.update', m.address, Object.keys(patch).join(', '));
       return Promise.resolve(clone(m));
     },
     ledgerRows: function () { return Promise.resolve(clone(S.ledger)); },
@@ -3916,7 +3968,7 @@ tbody tr:hover .ract .btn{opacity:1}
   var stab = 'team';
 
   function settings() {
-    var tabs = [['team', 'Team'], ['policy', 'Message policy'], ['suppression', 'Suppression'],
+    var tabs = [['team', 'Team'], ['policy', 'Message policy'], ['senders', 'Senders & mailboxes'], ['suppression', 'Suppression'],
     ['integrations', 'Integrations'], ['api', 'API keys'], ['billing', 'Billing'], ['audit', 'Audit log']];
     var html = U.ph('Settings', 'Workspace configuration for ' + API.state.org.name + '.', '', 'MANAGE');
     html += '<div class="tabs">' + tabs.map(function (t) {
@@ -3924,7 +3976,7 @@ tbody tr:hover .ract .btn{opacity:1}
     }).join('') + '</div><div id="sBody"></div>';
     U.render(html);
     U.on('data-stab', function (v) { stab = v; settings(); });
-    ({ team: sTeam, policy: sPolicy, suppression: sSupp, integrations: sInteg, api: sApi, billing: sBilling, audit: sAudit })[stab]();
+    ({ team: sTeam, policy: sPolicy, senders: sSenders, suppression: sSupp, integrations: sInteg, api: sApi, billing: sBilling, audit: sAudit })[stab]();
   }
 
   var ROLE_MATRIX = [
@@ -3967,7 +4019,7 @@ tbody tr:hover .ract .btn{opacity:1}
   function sPolicy() {
     var o = API.state.org;
     UI.$('sBody').innerHTML =
-      U.panel('Sender identity', 'What the prospect sees',
+      U.panel('Sender identity', 'The default sender — manage every sender under Senders & mailboxes',
         '<div class="row2">' +
         '<label class="f"><span>Sender name</span><input type="text" id="pName" value="' + U.esc(o.sender_name) + '"></label>' +
         '<label class="f"><span>Sender title</span><input type="text" id="pTitle" value="' + U.esc(o.sender_title) + '"></label>' +
@@ -3984,11 +4036,198 @@ tbody tr:hover .ract .btn{opacity:1}
       o.sender_name = UI.$('pName').value;
       o.sender_title = UI.$('pTitle').value;
       o.calendar_link = UI.$('pCal').value;
+      API.state.senders.forEach(function (x) {
+        if (x.is_default) { x.name = o.sender_name; x.title = o.sender_title; x.calendar_link = o.calendar_link; }
+      });
       o.sells = UI.$('pSells').value;
       o.proof_points = UI.$('pProof').value.split('\n').filter(Boolean);
       o.banned_phrases = UI.$('pBan').value.split('\n').filter(Boolean);
       U.toast('Policy saved — applies to messages generated from now on');
     };
+  }
+
+  var POOLS = [['shared-eu', 'Europe'], ['gcc', 'Gulf'], ['shared-us', 'Americas']];
+  function poolLabel(p) { var x = POOLS.filter(function (q) { return q[0] === p; })[0]; return x ? x[1] : p; }
+
+  function sSenders() {
+    Promise.all([API.senders(), API.mailboxes()]).then(function (r) {
+      var snd = r[0], mb = r[1], cfg = API.state.sending;
+      var byId = {}; snd.forEach(function (x) { byId[x.id] = x; });
+      var active = mb.filter(function (m) { return m.status === 'active'; });
+      var senderOpts = function (sel) {
+        return snd.map(function (x) {
+          return '<option value="' + x.id + '"' + (x.id === sel ? ' selected' : '') + '>' + U.esc(x.name) + '</option>';
+        }).join('');
+      };
+
+      UI.$('sBody').innerHTML =
+        '<div class="stats">' +
+        U.stat(snd.length, 'Sender accounts') +
+        U.stat(mb.length, 'Mailboxes') +
+        U.stat(active.length, 'Sending now') +
+        U.stat(active.reduce(function (a, m) { return a + m.cap; }, 0), 'Emails per day') +
+        '</div>' +
+
+        U.panel('Sender accounts', 'The people prospects see in the From line and signature',
+          U.table([{ t: 'Sender' }, { t: 'Region' }, { t: 'Mailboxes' }, { t: 'Booking link' }, { t: '' }],
+            snd.map(function (x) {
+              var n = mb.filter(function (m) { return m.sender_id === x.id; }).length;
+              return '<tr><td class="nm">' + U.esc(x.name) + (x.is_default ? ' <span class="badge ok">default</span>' : '') +
+                '<div class="sm">' + U.esc(x.title) + '</div></td>' +
+                '<td class="sm">' + U.esc(x.region) + '</td>' +
+                '<td class="mono">' + n + '</td>' +
+                '<td class="mono sm">' + U.esc(x.calendar_link || '—') + '</td>' +
+                '<td style="white-space:nowrap;text-align:right">' +
+                '<button class="btn btn-sm" data-snd-edit="' + x.id + '">Edit</button> ' +
+                (x.is_default ? '' : '<button class="btn btn-sm btn-ghost" data-snd-def="' + x.id + '">Make default</button> ' +
+                  '<button class="btn btn-sm btn-ghost" data-snd-rm="' + x.id + '">Remove</button>') +
+                '</td></tr>';
+            })), '<button class="btn" id="sndAdd">Add sender</button>', true) +
+
+        U.panel('Mailboxes', 'Inboxes that send on behalf of each sender — new ones warm up before they carry volume',
+          U.table([{ t: 'Mailbox' }, { t: 'Sender' }, { t: 'Region pool' }, { t: 'Status' }, { t: 'Daily cap' }, { t: 'Sent today' }, { t: 'Health' }, { t: '' }],
+            mb.map(function (m) {
+              var warming = m.status === 'warming';
+              return '<tr><td class="mono">' + U.esc(m.address) + '<div class="sm">' + U.esc(m.domain) + '</div></td>' +
+                '<td><select data-mb-snd="' + m.id + '" style="width:auto">' + senderOpts(m.sender_id) + '</select></td>' +
+                '<td><select data-mb-pool="' + m.id + '" style="width:auto">' + POOLS.map(function (q) {
+                  return '<option value="' + q[0] + '"' + (q[0] === m.pool ? ' selected' : '') + '>' + q[1] + '</option>';
+                }).join('') + '</select></td>' +
+                '<td>' + U.statusBadge(m.status === 'active' ? (m.warmup === 'complete' ? 'active' : 'ramping') : m.status) +
+                '<div class="sm">day ' + m.day + ' of warm-up</div></td>' +
+                '<td>' + (warming ? '<span class="sm">set after warm-up</span>' :
+                  '<input type="number" min="5" max="' + cfg.per_mailbox_cap + '" step="5" value="' + m.cap + '" data-mb-cap="' + m.id + '" style="width:76px">') + '</td>' +
+                '<td class="mono">' + m.sent_today + '</td>' +
+                '<td class="sm">rep ' + m.reputation + ' · bounce ' + m.bounce + '%' + (m.bounce > 3 ? ' <span class="badge bad">over</span>' : '') + '</td>' +
+                '<td>' + (warming ? '' : '<button class="btn btn-sm" data-mb-tog="' + m.id + '">' + (m.status === 'active' ? 'Pause' : 'Resume') + '</button>') + '</td></tr>';
+            })), '<button class="btn" id="mbAdd">Add mailbox</button>', true) +
+
+        U.panel('Sending defaults', 'Applied to every mailbox unless a campaign overrides it',
+          '<div class="row3">' +
+          '<label class="f"><span>Window starts</span><input type="time" id="sgStart" value="' + cfg.window_start + '"></label>' +
+          '<label class="f"><span>Window ends</span><input type="time" id="sgEnd" value="' + cfg.window_end + '"></label>' +
+          '<label class="f"><span>Time zone</span><select id="sgTz">' +
+          [['recipient', "Recipient's local time"], ['sender', "Sender's local time"]].map(function (t) {
+            return '<option value="' + t[0] + '"' + (cfg.timezone === t[0] ? ' selected' : '') + '>' + t[1] + '</option>';
+          }).join('') + '</select></label>' +
+          '</div><div class="row3">' +
+          '<label class="f"><span>Sending days</span><select id="sgDays">' +
+          [['auto', 'Auto by region (Sun–Thu for Gulf)'], ['mon_fri', 'Monday–Friday'], ['all', 'Every day']].map(function (t) {
+            return '<option value="' + t[0] + '"' + (cfg.weekdays === t[0] ? ' selected' : '') + '>' + t[1] + '</option>';
+          }).join('') + '</select></label>' +
+          '<label class="f"><span>Minimum gap between sends (minutes)</span><input type="number" id="sgGap" min="2" max="60" value="' + cfg.min_gap + '"></label>' +
+          '<label class="f"><span>Per-mailbox daily ceiling</span><input type="number" id="sgCap" min="10" max="60" step="5" value="' + cfg.per_mailbox_cap + '"></label>' +
+          '</div>' +
+          '<label style="display:flex;gap:8px;font-size:12.8px;align-items:flex-start;margin-bottom:10px">' +
+          '<input type="checkbox" id="sgPlain" style="width:auto;margin-top:3px"' + (cfg.plain_text ? ' checked' : '') + '>' +
+          '<span><b>Plain-text only.</b> No HTML, images or link wrapping. Lands in the primary inbox more often.</span></label>' +
+          '<label style="display:flex;gap:8px;font-size:12.8px;align-items:flex-start;margin-bottom:16px">' +
+          '<input type="checkbox" id="sgOpens" style="width:auto;margin-top:3px"' + (cfg.track_opens ? ' checked' : '') + '>' +
+          '<span><b>Track opens.</b> Adds a tracking pixel. Off by default — it hurts deliverability and Apple Mail inflates the numbers anyway.</span></label>' +
+          '<button class="btn btn-primary" id="sgSave">Save sending defaults</button>') +
+
+        '<div class="note"><b>GUARDRAILS STAY ON</b>Daily caps can be lowered freely but never raised above the ceiling, and a mailbox that crosses the 3% bounce guardrail pauses itself regardless of what is set here.</div>';
+
+      U.on('data-snd-edit', function (v) { senderModal(byId[v]); });
+      UI.$('sndAdd').onclick = function () { senderModal(null); };
+      U.on('data-snd-def', function (v) {
+        API.setDefaultSender(v).then(function (d) { U.toast(d.name + ' is now the default sender'); sSenders(); });
+      });
+      U.on('data-snd-rm', function (v) {
+        API.removeSender(v).then(function () { U.toast('Sender removed'); sSenders(); }, function (e) { U.toast(e.message); });
+      });
+      U.bind('[data-mb-snd]', 'change', function () {
+        API.updateMailbox(this.getAttribute('data-mb-snd'), { sender_id: this.value }).then(function () { U.toast('Mailbox reassigned'); sSenders(); });
+      });
+      U.bind('[data-mb-pool]', 'change', function () {
+        API.updateMailbox(this.getAttribute('data-mb-pool'), { pool: this.value }).then(function () { U.toast('Mailbox moved to a new pool'); });
+      });
+      U.bind('[data-mb-cap]', 'change', function () {
+        var v = Math.max(5, Math.min(cfg.per_mailbox_cap, parseInt(this.value, 10) || 0));
+        API.updateMailbox(this.getAttribute('data-mb-cap'), { cap: v }).then(function () { U.toast('Daily cap set to ' + v); sSenders(); });
+      });
+      U.on('data-mb-tog', function (v) {
+        API.toggleMailbox(v).then(function (m) { U.toast('Mailbox ' + (m.status === 'active' ? 'resumed' : 'paused')); sSenders(); });
+      });
+      UI.$('mbAdd').onclick = function () { mailboxModal(snd); };
+      UI.$('sgSave').onclick = function () {
+        cfg.window_start = UI.$('sgStart').value;
+        cfg.window_end = UI.$('sgEnd').value;
+        cfg.timezone = UI.$('sgTz').value;
+        cfg.weekdays = UI.$('sgDays').value;
+        cfg.min_gap = parseInt(UI.$('sgGap').value, 10) || cfg.min_gap;
+        cfg.per_mailbox_cap = parseInt(UI.$('sgCap').value, 10) || cfg.per_mailbox_cap;
+        cfg.plain_text = UI.$('sgPlain').checked;
+        cfg.track_opens = UI.$('sgOpens').checked;
+        API.state.mailboxes.forEach(function (m) { if (m.cap > cfg.per_mailbox_cap) m.cap = cfg.per_mailbox_cap; });
+        U.toast('Sending defaults saved'); sSenders();
+      };
+    });
+  }
+
+  function senderModal(x) {
+    x = x || { name: '', title: '', calendar_link: '', region: 'Europe', signature: '' };
+    U.modal({
+      title: x.id ? 'Edit sender' : 'Add sender',
+      sub: 'Name, title and signature must belong to a real, reachable person or team.',
+      body:
+        '<div class="row2">' +
+        '<label class="f"><span>Name</span><input type="text" id="snName" value="' + U.esc(x.name) + '"></label>' +
+        '<label class="f"><span>Title</span><input type="text" id="snTitle" value="' + U.esc(x.title) + '"></label>' +
+        '</div><div class="row2">' +
+        '<label class="f"><span>Booking link</span><input type="text" id="snCal" value="' + U.esc(x.calendar_link) + '"></label>' +
+        '<label class="f"><span>Region</span><select id="snRegion">' + POOLS.map(function (q) {
+          return '<option' + (q[1] === x.region ? ' selected' : '') + '>' + q[1] + '</option>';
+        }).join('') + '</select></label>' +
+        '</div>' +
+        '<label class="f"><span>Signature</span><textarea id="snSig" rows="4">' + U.esc(x.signature) + '</textarea></label>',
+      foot: '<button class="btn btn-ghost" id="snCancel">Cancel</button><button class="btn btn-primary" id="snSave">Save sender</button>',
+      onMount: function () {
+        UI.$('snCancel').onclick = U.closeModal;
+        UI.$('snSave').onclick = function () {
+          var name = UI.$('snName').value.trim();
+          if (!name) { U.toast('A sender needs a name'); return; }
+          API.saveSender({
+            id: x.id, name: name, title: UI.$('snTitle').value.trim(), calendar_link: UI.$('snCal').value.trim(),
+            region: UI.$('snRegion').value, signature: UI.$('snSig').value
+          }).then(function () { U.closeModal(); U.toast('Sender saved'); sSenders(); });
+        };
+      }
+    });
+  }
+
+  function mailboxModal(snd) {
+    U.modal({
+      title: 'Add mailbox',
+      sub: 'New mailboxes warm up for about three weeks before they carry campaign volume.',
+      body:
+        '<label class="f"><span>How it is provisioned</span><select id="mbSrc">' +
+        '<option value="managed">Saigent-managed — we register a lookalike domain, set SPF/DKIM/DMARC and warm it</option>' +
+        '<option value="google">Connect a Google Workspace mailbox</option>' +
+        '<option value="microsoft">Connect a Microsoft 365 mailbox</option>' +
+        '</select></label>' +
+        '<label class="f"><span>Address</span><input type="text" id="mbAddr" placeholder="name@yourdomain-team.com"></label>' +
+        '<div class="row2">' +
+        '<label class="f"><span>Sends as</span><select id="mbSnd">' + snd.map(function (x) {
+          return '<option value="' + x.id + '">' + U.esc(x.name) + '</option>';
+        }).join('') + '</select></label>' +
+        '<label class="f"><span>Region pool</span><select id="mbPool">' + POOLS.map(function (q) {
+          return '<option value="' + q[0] + '">' + q[1] + '</option>';
+        }).join('') + '</select></label>' +
+        '</div>' +
+        '<div class="note"><b>KEEP YOUR MAIN DOMAIN OUT OF IT</b>Cold volume on your primary domain puts everyday company email at risk. Use a separate sending domain — Saigent-managed mailboxes do this by default.</div>',
+      foot: '<button class="btn btn-ghost" id="mbCancel">Cancel</button><button class="btn btn-primary" id="mbSave">Add mailbox</button>',
+      onMount: function () {
+        UI.$('mbCancel').onclick = U.closeModal;
+        UI.$('mbSave').onclick = function () {
+          var addr = UI.$('mbAddr').value.trim().toLowerCase();
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(addr)) { U.toast('Enter a valid email address'); return; }
+          if (API.state.mailboxes.some(function (m) { return m.address === addr; })) { U.toast('That mailbox is already added'); return; }
+          API.addMailbox({ address: addr, sender_id: UI.$('mbSnd').value, pool: UI.$('mbPool').value, source: UI.$('mbSrc').value })
+            .then(function () { U.closeModal(); U.toast('Mailbox added — warm-up has started'); sSenders(); });
+        };
+      }
+    });
   }
 
   function sSupp() {
