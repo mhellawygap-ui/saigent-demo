@@ -1,0 +1,28 @@
+# Changes
+All on 16 December 2026, newest first. Each version is a git tag.
+
+## v0.7 Arabic on equal terms
+- 57 Arabic pages, one for each English page (there were 10)
+- Same drop-down menus and footer in both languages
+- Every card and step on the Arabic homepage and platform page opens its own page
+- The build stops if one language falls behind the other
+
+## v0.6 Platform pages
+- Seven-step loop, product pictures instead of photographs
+
+## v0.5 Rabeh
+- Whole drawings for ten moods, calmer reactions, 65 ready answers in two languages
+- Picture addresses carry a version, so a change shows at once
+
+## v0.4 Six languages and logos
+- Arabic, English, Spanish, Italian, German, Polish
+- Lighter logo bar, two customer logos, one-line heroes
+
+## v0.3 One homepage structure
+- Same sections and backgrounds in both languages, Arabic product screens
+
+## v0.2 Reviews, partners, videos
+- Comments, partners, GDPR commitment, product videos on YouTube, logo strip, three-stage loop
+
+## v0.1 First version
+- Site, academy, guides, templates, Rabeh chat

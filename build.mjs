@@ -1,15 +1,18 @@
 import fs from 'node:fs';import sharp from 'sharp';import ExcelJS from 'exceljs';
 import {VOICES,voices} from './src/reviews.mjs';import {writeKb} from './src/kb.mjs';import {ic} from './src/lib.mjs';
-import {P,used} from './src/lib.mjs';import {pages} from './src/pages.mjs';import {arPages} from './src/ar.mjs';import {layout} from './src/layout.mjs';
+import {P,used} from './src/lib.mjs';import {pages} from './src/pages.mjs';import {arPages as handMade} from './src/ar.mjs';
+const arPages=handMade.filter(p=>['/ar','/ar/platform'].includes(p.path)); // these two are written by hand; every other Arabic page is built from its English page
+import {layout} from './src/layout.mjs';import {autoPages,arLinks,checkArabic} from './src/ar-auto.mjs';
 import {createHash} from 'node:crypto';import {BRAIN} from './src/brain.mjs';
 const ver=fs_=>{const h=createHash('md5');for(const f of fs_)h.update(fs.readFileSync(f));return h.digest('hex').slice(0,8)};
-const D='dist',all=[...pages,...arPages];
+const D='dist',all=[...pages,...arPages,...autoPages(pages,arPages)];
 fs.rmSync(D,{recursive:true,force:true});for(const d of ['img','fonts','downloads','rabeh'])fs.mkdirSync(`${D}/${d}`,{recursive:true});
 const paths=new Set(all.map(p=>p.path));
-for(const p of all){const f=p.path==='/'?'/index':p.path,o=`${D}${f}.html`;fs.mkdirSync(o.replace(/\/[^/]*$/,''),{recursive:true});fs.writeFileSync(o,layout(p,paths))}
+for(const p of all){const f=p.path==='/'?'/index':p.path,o=`${D}${f}.html`;fs.mkdirSync(o.replace(/\/[^/]*$/,''),{recursive:true});const h=layout(p,paths);fs.writeFileSync(o,p.path==='/ar'||p.path.startsWith('/ar/')?arLinks(h,paths):h)}
+checkArabic();for(const p of pages)if(!paths.has('/ar'+(p.path==='/'?'':p.path)))throw Error('No Arabic page for '+p.path);
 for(const f of ['site.css','site.js','favicon.svg'])fs.copyFileSync('src/'+f,`${D}/${f}`);
 // Rabeh: chat script, styles and ten poses
-writeKb(pages,arPages);used.add('hero');
+writeKb(pages,all.slice(pages.length));used.add('hero');
 fs.copyFileSync('src/rabeh.css',D+'/rabeh.css');
 fs.writeFileSync(D+'/rabeh.js',fs.readFileSync('src/rabeh.js','utf8').replace('__BRAIN__',()=>JSON.stringify(BRAIN)).replaceAll('__V__',ver(fs.readdirSync('src/art/rabeh').map(f=>'src/art/rabeh/'+f))).replace('__PATHS__',()=>JSON.stringify([...paths])).replace('__ICONS__',()=>JSON.stringify({x:ic('x'),send:ic('send-horizontal'),stop:ic('square'),wide:ic('maximize-2'),small:ic('minimize-2'),clear:ic('rotate-ccw'),arrow:ic('arrow-right')})));
 for(const f of fs.readdirSync('src/art/rabeh'))await sharp('src/art/rabeh/'+f).webp({quality:90}).toFile(`${D}/rabeh/${f.replace('png','webp')}`);
@@ -48,4 +51,8 @@ console.log(`${all.length} pages, ${used.size} photographs, links OK`);
 // pictures are cached for a month, so each one carries its own version: a changed picture is a new address and nobody sees the old one
 {const seen={},walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):[d+'/'+e.name]);
 for(const f of walk(D).filter(f=>f.endsWith('.html'))){const t=fs.readFileSync(f,'utf8'),n=t.replace(/\/(?:img|video|rabeh)\/[\w\/.-]+\.(?:webp|jpg|png)(?!\?)|\/(?:site|rabeh)\.(?:css|js)(?!\?)/g,u=>fs.existsSync(D+u)?u+'?v='+(seen[u]??=ver([D+u])):u);if(n!==t)fs.writeFileSync(f,n)}}
+// both languages must lead to the same places: every link inside an English page must exist inside its Arabic page
+{const links=p=>new Set([...fs.readFileSync(`${D}${p}.html`,'utf8').split('<main')[1].split('</main>')[0].matchAll(/href="(\/[^"#?]*)/g)].map(m=>m[1])),lost=[];
+for(const p of pages){const a=links(p.path==='/'?'/ar':'/ar'+p.path);for(const u of links(p.path==='/'?'/index':p.path))if(paths.has(u)&&!a.has('/ar'+(u==='/'?'':u)))lost.push((p.path==='/'?'':p.path)+' -> '+u)}
+if(lost.length)throw Error('Links missing from the Arabic pages:\n/ar'+lost.join('\n/ar'))}
 for(const b of BRAIN)for(const[u]of[...(b[4]||[]),...(b[5]||[])])if(!paths.has(u.split('?')[0]))throw Error('Rabeh links to a missing page: '+u);
