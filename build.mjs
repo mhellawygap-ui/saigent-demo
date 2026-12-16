@@ -28,7 +28,7 @@ const F='node_modules/@fontsource-variable/';
 for(const[a,b]of[['manrope/files/manrope-latin-wght-normal','manrope'],['inter/files/inter-latin-wght-normal','inter'],['cairo/files/cairo-arabic-wght-normal','cairo-ar']])fs.copyFileSync(F+a+'.woff2',`${D}/fonts/${b}.woff2`);
 // photographs: Pexels licence, resized and compressed here
 const C=process.env.VERCEL?'/tmp/px':'.cache';fs.mkdirSync(C,{recursive:true});
-const q=[...used];await Promise.all(Array.from({length:6},async()=>{for(let k;k=q.pop();){const id=P[k][0],f=`${C}/${id}.jpg`;
+const q=[...used];await Promise.all(Array.from({length:6},async()=>{for(let k;k=q.pop();){const id=P[k][0],f=typeof id==='string'?'src/art/photos/'+id:`${C}/${id}.jpg`; // a file name means a supplied picture, a number means Pexels
   for(let t=0;!fs.existsSync(f);t++){const r=await fetch(`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`,{headers:{'user-agent':'Mozilla/5.0'}});if(r.ok)fs.writeFileSync(f,Buffer.from(await r.arrayBuffer()));else if(t>3)throw Error(`photo ${k} ${r.status}`);else await new Promise(s=>setTimeout(s,900*(t+1)))}
   for(const w of [1440,720])await sharp(f).resize({width:w}).webp({quality:76}).toFile(`${D}/img/${k}-${w}.webp`)}}));
 await sharp(`${C}/${P.team1[0]}.jpg`).resize(1200,630,{fit:'cover'}).jpeg({quality:80}).toFile(D+'/share.jpg');
