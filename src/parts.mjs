@@ -14,7 +14,7 @@ export const steps=x=>`<ol class="st">${x.map(([t,d])=>`<li><div><b>${t}</b><spa
 export const sec=(b,c='')=>`<section${c?` class="${c}"`:''}><div class="w">${b}</div></section>`;
 export const two=(l,r,f='')=>`<div class="two ${f}"><div>${l}</div><div>${r}</div></div>`;
 export const faq=(x,t='Common questions')=>sec(`<div class="faq"><div>${h(t)}</div><div>${x.map(([q,d])=>`<details><summary>${q}</summary><p>${d}</p></details>`).join('')}</div></div>`);
-export const card=(u,k,t,d,l='Explore')=>`<a class="pc" href="${u}">${img(k,'',0,'')}<div><h3>${t}</h3><p>${d}</p><span class="lk">${l}${arr}</span></div></a>`;
+export const card=(u,k,t,d,l='Explore')=>`<a class="pc" href="${u}">${k[0]==='<'?k:img(k,'',0,'')}<div><h3>${t}</h3><p>${d}</p><span class="lk">${l}${arr}</span></div></a>`;
 export const city=(u,k,t,d)=>`<a class="city" href="${u}">${img(k)}<div><h3>${t}</h3><p>${d}</p></div></a>`;
 export const end=(k='riyadh2',t='More conversations, a brighter tomorrow.',p='Outreach for a bigger tomorrow.',c)=>`<section class="end"><div class="w">${img(k,'',0,'')}<div class="in">${h(t)}<p>${p}</p>${c??`<div class="row">${a('/start','Start free trial')}${a('/demo','Book a demo','btn o')}</div>`}</div></div></section>`;
 export const dm='<p class="dm">Product preview with sample data.</p>';

@@ -1,6 +1,7 @@
 import {videoPromo} from './videos.mjs';
 import {home} from './home.mjs';import {flow,logos} from './flow.mjs';import {voices,reviews,badges,partners} from './reviews.mjs';
 import {a,T,h,head,hero,chip,sc,pts,ben,steps,sec,two,faq,card,city,end,prev,form,ic,arr,img,M,composer,dm} from './parts.mjs';
+import {art,SCENE,flow7} from './platform-art.mjs';
 import {APP} from './layout.mjs';
 export const pages=[];const add=(path,title,desc,...b)=>pages.push({path,title,desc,body:b.join('')});
 const TRIAL='14-day trial, 100 Credits, 6 writing languages';
@@ -44,7 +45,7 @@ const F=[
  [['What counts as a person contacted?','People, not messages. If 100 people receive three emails each, that is 100 contacted and 300 sent.'],['Can managers see the whole team?','Yes, with Admin access.']]]];
 const prevOf=m=>m==='composer'?`<div class="sg" data-g="lang" style="margin-bottom:16px"><button type="button" data-v="en" aria-pressed="true">English</button><button type="button" data-v="ar" aria-pressed="false" lang="ar">العربية</button></div>${composer()}${dm}`:prev(m);
 F.forEach(([s,n,t,p,im,m,mh,b,st,q],i)=>{const x=F[(i+1)%F.length],y=F[(i+2)%F.length];
- add('/platform/'+s,n,p,hero({eb:n,h:t,p,img:im,note:TRIAL}),sec(head(mh)+`<div style="max-width:940px">${prevOf(m)}</div>`,'ice'),sec(ben(b)),sec(two(h(s==='fit-scoring'?'What the score means':'How it works')+steps(st),img(['team1','screens','pair','review','duo','team3','hands','lounge','team6'][i],'im'),'f')),faq(q),sec(head('What comes next')+`<div class="g2">${[x,y].map(z=>card('/platform/'+z[0],z[4],z[1],z[3],'See '+z[1])).join('')}</div>`,'ice'),'<div style="height:88px"></div>'+end(['riyadh2','cairo2','dubai'][i%3]))});
+ add('/platform/'+s,n,p,hero({eb:n,h:t,p,img:im,note:TRIAL}),sec(head(mh)+`<div style="max-width:940px">${prevOf(m)}</div>`,'ice'),sec(ben(b)),sec(two(h(s==='fit-scoring'?'What the score means':'How it works')+steps(st),art(SCENE[s],'en','im'),'f')),faq(q),sec(head('What comes next')+`<div class="g2">${[x,y].map(z=>card('/platform/'+z[0],art(SCENE[z[0]]),z[1],z[3],'See '+z[1])).join('')}</div>`,'ice'),'<div style="height:88px"></div>'+end(['riyadh2','cairo2','dubai'][i%3]))});
 const TABS=[['dashboard','layout-dashboard','Dashboard'],['icp','target','ICP Library'],['finder','search','Prospect Finder'],['leads','users','Leads'],['campaigns','send','Campaigns'],['inbox','inbox','Inbox'],['templates','book-open','Templates'],['analytics','chart-line','Analytics']];
 const tabs=`<div class="tabs"><div class="tl" role="tablist" aria-label="Product screens">${TABS.map(([k,i,n],j)=>`<button role="tab" type="button" id="t-${k}" aria-controls="p-${k}" aria-selected="${!j}" tabindex="${j?-1:0}">${ic(i)}${n}</button>`).join('')}</div><div>${TABS.map(([k],j)=>`<div role="tabpanel" id="p-${k}" aria-labelledby="t-${k}"${j?' hidden':''}>${M[k]}</div>`).join('')}${dm}</div></div>`;
 const SEVEN=[['Define the target','Who you want to sell to'],['Find people','Search for free'],['Get verified emails','Pay only if found'],['Score the fit','0 to 100, with the reason'],['Write with AI','In 6 languages'],['Send safely','From your own mailboxes'],['Follow replies and reports','All in one place']];
@@ -73,8 +74,8 @@ partners:partners('en','ice'),
 end:end()}));
 add('/platform','Platform overview','One workspace to find buyers, verify contacts, write in 6 languages, send and follow replies.',
 hero({eb:'Platform',h:'From prospect to conversation.|One workspace.',p:'ReachGo replaces separate tools for contact data, enrichment and sending with one workflow your team can follow.',img:'team3',note:TRIAL}),
-sec(head('Walk through the product')+tabs,'ice'),sec(two(h('Seven steps, one tool')+steps(SEVEN),img('gulfpair','im'),'f')),
-sec(head('What is inside')+`<div class="g3">${F.map(x=>card('/platform/'+x[0],x[4],x[1],x[3],'See '+x[1])).join('')}</div>`,'ice'),
+flow7('en'),sec(head('Walk through the product','Open each screen to see what you do there.')+tabs),
+sec(head('What is inside')+`<div class="g3">${F.map(x=>card('/platform/'+x[0],art(SCENE[x[0]]),x[1],x[3],'See '+x[1])).join('')}</div>`,'ice'),
 sec(head('What each person gets')+ben([['user-round','Sales rep','The right people, a reason each one fits, and a personal draft to edit.'],['users-round','Sales manager','Every campaign, reply and bounce in one view, with safety rules on by default.'],['briefcase-business','Business owner','One tool in place of three, with the cost shown before every paid step.']])),
 faq([['Does ReachGo connect to my CRM?','Not at launch. HubSpot and Salesforce connections are planned for after the first version. You can export to CSV today.'],['Which channels does it support?','Email. LinkedIn and WhatsApp are planned for later.'],['Is the interface available in Arabic?','Yes, with a full right-to-left layout.']]),end('dubai'));
 /* ---------- solutions ---------- */

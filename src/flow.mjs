@@ -1,9 +1,9 @@
 // "From target to conversation": three joined cards inside a moving loop. Also the single-colour logo strip.
 import {ic} from './lib.mjs';import {h} from './parts.mjs';
-const G='<defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1fd0b4"/><stop offset="1" stop-color="#0a78f0"/></linearGradient></defs>';
-const S='fill="none" stroke="#0a2254" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"',W='fill="#fff" stroke="#0a2254" stroke-width="2" stroke-linejoin="round"';
+export const G='<defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1fd0b4"/><stop offset="1" stop-color="#0a78f0"/></linearGradient></defs>';
+export const S='fill="none" stroke="#0a2254" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"',W='fill="#fff" stroke="#0a2254" stroke-width="2" stroke-linejoin="round"';
 const person=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><circle cx="0" cy="-7" r="6" ${W}/><path d="M-11 11c0-8 5-12 11-12s11 4 11 12z" ${W}/></g>`;
-const ART=[
+export const ART=[
 // find: a lens over a group, one match lit
 `<svg viewBox="0 0 220 150" aria-hidden="true">${G}${person(30,62)}${person(62,36)}${person(38,116)}${person(190,40)}${person(204,92)}<path d="M136 101l34 31" stroke="#0a2254" stroke-width="11" stroke-linecap="round"/><path d="M139 104l29 26" stroke="url(#fg)" stroke-width="6" stroke-linecap="round"/><circle cx="108" cy="75" r="42" fill="#e4f3ff" stroke="#0a2254" stroke-width="2"/><circle cx="108" cy="75" r="35" fill="#fff" stroke="#0a2254" stroke-width="1.5"/><g transform="translate(108 80) scale(1.75)"><circle cx="0" cy="-7" r="6" fill="url(#fg)" stroke="#0a2254" stroke-width="1.2"/><path d="M-11 11c0-8 5-12 11-12s11 4 11 12z" fill="url(#fg)" stroke="#0a2254" stroke-width="1.2" stroke-linejoin="round"/></g><circle cx="134" cy="48" r="11" fill="#18a673" stroke="#0a2254" stroke-width="2"/><path d="M129 48l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 // prepare: a score dial beside a letter written in two scripts
