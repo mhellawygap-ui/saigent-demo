@@ -1,4 +1,4 @@
-// VOICES FROM THE GROUP. These people work in the same group as ReachGo, so they are shown as colleagues, never as customers.
+// VOICES FROM THE GROUP. These people work in the same group as ReachGo, so the section says so and never calls them customers.
 // Set approved:true only after the named person has approved the exact text (both languages) and the photo.
 // Drafts show only when the build runs with SHOW_DRAFTS=1 (preview links), with a "draft" label.
 export const VOICES=[
