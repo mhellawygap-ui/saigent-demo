@@ -40,7 +40,7 @@ document.body.append(root);
 const go=root.querySelector('.rb-go'),tip=root.querySelector('.rb-tip');let P,log,inp,fig,st,quick,snd;
 function build(){if(built)return;built=true;
  P=el('section','rb-p');P.setAttribute('role','dialog');P.setAttribute('aria-label',L.open);P.hidden=true;
- P.innerHTML=`<div class="rb-stage"><button type="button" class="rb-fig" aria-label="${L.poke}"><span class="rb-mv"><img alt="" width="330" height="690"><img alt="" width="330" height="690"><span class="rb-th"><i></i><i></i><i></i></span></span></button><p class="rb-say" hidden></p></div><div class="rb-main"><header><div><b>${L.name}${AR?'':' <span lang="ar">رابح</span>'}</b><span class="rb-st" role="status"></span></div><button type="button" data-a="clear" aria-label="${L.clear}" title="${L.clear}">${ic.clear}</button><button type="button" data-a="wide"></button><button type="button" data-a="close" aria-label="${L.close}" title="${L.close}">${ic.x}</button></header><div class="rb-log" role="log" aria-live="polite" aria-label="${L.log}" tabindex="0"></div><div class="rb-q"></div><form><textarea rows="1" maxlength="1200" aria-label="${L.ph}" placeholder="${L.ph}"></textarea><button type="submit" aria-label="${L.send}">${ic.send}</button></form><p class="rb-n">${L.note}</p></div>`;
+ P.innerHTML=`<div class="rb-stage"><button type="button" class="rb-fig" aria-label="${L.poke}"><span class="rb-mv"><img alt="" width="484" height="1012"><img alt="" width="484" height="1012"><span class="rb-th"><i></i><i></i><i></i></span></span></button><p class="rb-say" hidden></p></div><div class="rb-main"><header><div><b>${L.name}${AR?'':' <span lang="ar">رابح</span>'}</b><span class="rb-st" role="status"></span></div><button type="button" data-a="clear" aria-label="${L.clear}" title="${L.clear}">${ic.clear}</button><button type="button" data-a="wide"></button><button type="button" data-a="close" aria-label="${L.close}" title="${L.close}">${ic.x}</button></header><div class="rb-log" role="log" aria-live="polite" aria-label="${L.log}" tabindex="0"></div><div class="rb-q"></div><form><textarea rows="1" maxlength="1200" aria-label="${L.ph}" placeholder="${L.ph}"></textarea><button type="submit" aria-label="${L.send}">${ic.send}</button></form><p class="rb-n">${L.note}</p></div>`;
  root.append(P);log=P.querySelector('.rb-log');inp=P.querySelector('textarea');fig=P.querySelector('.rb-mv');st=P.querySelector('.rb-st');quick=P.querySelector('.rb-q');snd=P.querySelector('[type=submit]');
  MOODS.forEach(m=>{new Image().src=`/rabeh/${m}.webp`});
  P.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const a=b.dataset.a;
@@ -49,7 +49,7 @@ function build(){if(built)return;built=true;
  P.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(ctl)return stop();const t=inp.value.trim();if(t){inp.value='';grow();ask(t)}});
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();if(!ctl)P.querySelector('form').requestSubmit()}});
  // he reads along while you type
- inp.addEventListener('input',()=>{grow();if(!ctl){const v=inp.value;face(/ه{3,}|ha(ha)+|lol|😂/i.test(v)?'laugh':/[؟?]\s*$/.test(v)?'thinking':v?'focused':'smile',1)}});
+ inp.addEventListener('input',()=>{grow();if(!ctl){const v=inp.value;face(v?'focused':'smile',1)}});
  P.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();S.wide?size(false):show(false)}
   if(e.key==='Tab'&&P.getAttribute('aria-modal')){const f=[...P.querySelectorAll('button,a,textarea,[tabindex="0"]')].filter(x=>x.offsetParent),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
  paint()}
@@ -59,10 +59,12 @@ function modal(){const f=S.open&&full();document.documentElement.classList.toggl
 function size(w){S.wide=w;save();P.classList.toggle('wide',w);const b=P.querySelector('[data-a=wide]');b.innerHTML=w?ic.small:ic.wide;b.setAttribute('aria-label',w?L.small:L.wide);b.title=w?L.small:L.wide;modal();end()}
 function show(o,focus=true){build();S.open=o;S.tip=true;save();tip.hidden=true;P.hidden=!o;go.hidden=o;go.setAttribute('aria-expanded',o);size(S.wide);if(o){if(!mood)face('smile');if(focus)inp.focus()}else if(focus)go.focus()}
 /* the character */
-function face(m,quiet){if(!MOODS.includes(m))m='smile';clearTimeout(idle);if(m!=='smile'&&!ctl)idle=setTimeout(()=>{if(!ctl)face('smile')},quiet?6000:14000);if(m===mood)return;mood=m;
- const[a,b]=fig.children,on=a.classList.contains('on')?a:b,nx=on===a?b:a;nx.src=`/rabeh/${m}.webp`;const sw=()=>{if(mood!==m)return;nx.classList.add('on');on.classList.remove('on')};nx.decode?nx.decode().then(sw,sw):sw();
- fig.dataset.m=m;st.textContent=L.st[m]}
-let pn=0,sayT;function poke(){const[,m,t]=L.pk[pn++%L.pk.length].match(/\[(\w+)\](.*)/);face(m);fig.classList.remove('pk');void fig.offsetWidth;fig.classList.add('pk');const s=P.querySelector('.rb-say');s.textContent=t;s.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>s.hidden=true,3800)}
+// one look at a time: a new one waits until the last has been on screen for a moment, so he never flickers
+let since=0,wait;
+function face(m,quiet){if(!MOODS.includes(m))m='smile';clearTimeout(wait);const left=1100-(Date.now()-since);if(m!==mood&&mood&&left>0){wait=setTimeout(()=>face(m,quiet),left);return}
+ clearTimeout(idle);if(m!=='smile'&&!ctl)idle=setTimeout(()=>{if(!ctl)face('smile')},quiet?6000:14000);if(m===mood)return;mood=m;since=Date.now();
+ const[a,b]=fig.children,on=a.classList.contains('on')?a:b,nx=on===a?b:a;nx.src=`/rabeh/${m}.webp`;const sw=()=>{if(mood!==m)return;nx.classList.add('on');on.classList.remove('on');fig.dataset.m=m;st.textContent=L.st[m];fig.classList.remove('in');void fig.offsetWidth;fig.classList.add('in')};nx.decode?nx.decode().then(sw,sw):sw()}
+let pn=0,sayT;function poke(){if(Date.now()-since<900)return;const[,m,t]=L.pk[pn++%L.pk.length].match(/\[(\w+)\](.*)/);since=0;face(m);const s=P.querySelector('.rb-say');s.textContent=t;s.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>s.hidden=true,3800)}
 document.addEventListener('pointermove',e=>{if(fig&&S.open&&S.wide&&e.pointerType==='mouse'){const r=fig.getBoundingClientRect();fig.parentNode.style.setProperty('--lx',Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/innerWidth*2)).toFixed(2))}},{passive:true});
 /* messages */
 function md(t){const out=[];let li=null;const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*\*/g,'');
@@ -90,7 +92,7 @@ async function ask(t){if(ctl)return;S.log.push({role:'user',content:t});save();c
  }catch(e){if(!c.signal.aborted){if(parse(txt).t){txt+='\n\n'+L.err.replace(/\[.*?\]/,'');draw()}else{bk=true;await tell(backup(t))}}}
  if(d.classList.contains('wait'))d.remove();if(bk&&parse(txt).t)note(d);
  if(parse(txt).t&&S.log.length)S.log.push({role:'assistant',content:txt,...(bk?{bk}:{}),...(keep?{}:{x:1})});S.log=S.log.slice(-40);save();
- if(ctl===c){ctl=null;busy(false);const m=mood;mood='';face(m)}end()}
+ if(ctl===c){ctl=null;busy(false);clearTimeout(idle);idle=setTimeout(()=>{if(!ctl)face('smile')},14000)}end()}
 go.addEventListener('click',()=>show(true));tip.querySelector('.rb-tt').addEventListener('click',()=>show(true));
 tip.querySelector('.rb-tx').addEventListener('click',()=>{tip.hidden=true;S.tip=true;save();go.focus()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rabeh]');if(b){e.preventDefault();show(true);if(b.dataset.rabeh)ask(b.dataset.rabeh)}});
