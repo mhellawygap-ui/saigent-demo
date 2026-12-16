@@ -14,7 +14,7 @@ for(const f of fs.readdirSync('src/art/rabeh'))await sharp('src/art/rabeh/'+f).w
 await sharp('src/art/rabeh/smile.png').extract({left:86,top:36,width:132,height:132}).webp({quality:92}).toFile(D+'/rabeh/face.webp');
 // homepage illustration: the supplied artwork, uncropped, at its own size
 await sharp('src/art/hero.png').webp({quality:92,alphaQuality:100,smartSubsample:true}).toFile(D+'/img/hero-art.webp');
-await sharp('src/art/bayantech.png').resize({width:630}).webp({quality:92}).toFile(D+'/img/bayantech.webp');
+fs.mkdirSync(D+'/img/logos',{recursive:true});for(const f of fs.readdirSync('src/art/logos'))await sharp('src/art/logos/'+f).webp({quality:94}).toFile(`${D}/img/logos/${f.replace('png','webp')}`);
 if(fs.existsSync('src/art/reviews')){fs.mkdirSync(D+'/img/reviews',{recursive:true});for(const f of fs.readdirSync('src/art/reviews'))fs.copyFileSync('src/art/reviews/'+f,`${D}/img/reviews/${f}`)}
 // product videos and posters
 fs.mkdirSync(D+'/video',{recursive:true});for(const f of fs.readdirSync('src/video'))f.endsWith('.mp4')?fs.copyFileSync('src/video/'+f,`${D}/video/${f}`):await sharp('src/video/'+f).webp({quality:84}).toFile(`${D}/video/${f.replace('jpg','webp')}`);

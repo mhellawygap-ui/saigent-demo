@@ -1,4 +1,6 @@
 // PRODUCT VIDEOS. Paste the YouTube video id into `yt` after upload: the page then plays from YouTube instead of the site's own copy.
+// Unlisted copies on YouTube (full screen recording, with browser and taskbar): english Z_xZ1yPAE1c, egyptian q_QLk7wdDlI, gulf sPA-tOTtDHg.
+// `yt` stays empty because the site's own copies are the cropped ones.
 import {ic,arr} from './lib.mjs';import {h} from './parts.mjs';
 export const CHANNEL='https://www.youtube.com/@ReachGo';
 export const V=[
