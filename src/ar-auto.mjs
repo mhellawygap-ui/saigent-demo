@@ -24,7 +24,7 @@ export function toArabic(html,at){
  for(let n=0;n<3&&h.includes('\u0001');n++)h=h.replace(/\u0001(\d+)\u0002/g,(_,n)=>keep[n]);
  return h}
 // every internal link on an Arabic page goes to the Arabic page
-export const arLinks=(h,paths)=>h.replace(/href="(\/(?!ar(?:["/?#]))[^"#?]*)/g,(m,u)=>paths.has('/ar'+(u==='/'?'':u))?`href="/ar${u==='/'?'':u}`:m);
+export const arLinks=(h,paths)=>h.replace(/href="(\/(?!ar(?:["/?#]))[^"#?]*)(?!"[^>]*hreflang="en")/g,(m,u)=>paths.has('/ar'+(u==='/'?'':u))?`href="/ar${u==='/'?'':u}`:m);
 export function autoPages(pages,arPages){const have=new Set(arPages.map(p=>p.path));
  return pages.filter(p=>!have.has('/ar'+(p.path==='/'?'':p.path))).map(p=>({path:'/ar'+p.path,title:word(p.title,p.path),desc:word(p.desc,p.path),body:toArabic(p.body,p.path),auto:1}))}
 export const checkArabic=()=>{if(miss.size)throw Error(`${miss.size} English texts have no Arabic in src/ar-text.mjs:\n`+[...miss].map(([k,a])=>`${a}: ${k}`).join('\n'))};

@@ -51,6 +51,9 @@ console.log(`${all.length} pages, ${used.size} photographs, links OK`);
 // pictures are cached for a month, so each one carries its own version: a changed picture is a new address and nobody sees the old one
 {const seen={},walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):[d+'/'+e.name]);
 for(const f of walk(D).filter(f=>f.endsWith('.html'))){const t=fs.readFileSync(f,'utf8'),n=t.replace(/\/(?:img|video|rabeh)\/[\w\/.-]+\.(?:webp|jpg|png)(?!\?)|\/(?:site|rabeh)\.(?:css|js)(?!\?)/g,u=>fs.existsSync(D+u)?u+'?v='+(seen[u]??=ver([D+u])):u);if(n!==t)fs.writeFileSync(f,n)}}
+// the language button must open the same page in the other language
+for(const p of pages){const b=p.path==='/'?'':p.path,sw=(f,l)=>[...fs.readFileSync(D+f+'.html','utf8').matchAll(new RegExp(`href="([^"]*)" lang="${l}" hreflang`,'g'))].map(m=>m[1]);
+ for(const[f,l,to]of[['/ar'+b,'en',p.path],[b||'/index','ar','/ar'+b]]){const x=sw(f,l);if(x.length<2||x.some(u=>u!==to))throw Error(`Language button on ${f} opens ${x} instead of ${to}`)}}
 // both languages must lead to the same places: every link inside an English page must exist inside its Arabic page
 {const links=p=>new Set([...fs.readFileSync(`${D}${p}.html`,'utf8').split('<main')[1].split('</main>')[0].matchAll(/href="(\/[^"#?]*)/g)].map(m=>m[1])),lost=[];
 for(const p of pages){const a=links(p.path==='/'?'/ar':'/ar'+p.path);for(const u of links(p.path==='/'?'/index':p.path))if(paths.has(u)&&!a.has('/ar'+(u==='/'?'':u)))lost.push((p.path==='/'?'':p.path)+' -> '+u)}
