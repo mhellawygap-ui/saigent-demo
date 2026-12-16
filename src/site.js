@@ -31,6 +31,7 @@ $$('form.fm').forEach(f=>{const q=new URLSearchParams(location.search).get('topi
     $('pre',o).textContent=$$('label[data-k]',f).map(l=>l.dataset.k+': '+(d[$('input,select,textarea',l).name]||'')).join('\n');
     o.hidden=false;o.focus();o.scrollIntoView({block:'center'});if(ok)f.hidden=true})});
 
+$$('.mp').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.closest('.lgs').classList.toggle('off'))));
 $$('.rl').forEach(l=>{const n=$('.rn',l.parentNode),b=$$('button',n),s=()=>{const m=l.scrollWidth-l.clientWidth,x=Math.abs(l.scrollLeft);n.classList.toggle('one',m<8);b[0].disabled=x<8;b[1].disabled=x>m-8};
   b.forEach(k=>k.addEventListener('click',()=>l.scrollBy({left:k.dataset.rv*l.firstElementChild.offsetWidth*(document.dir==='rtl'?-1:1),behavior:'smooth'})));l.addEventListener('scroll',s,{passive:true});addEventListener('resize',s);s()});
 const vplay=(b,at=0)=>{const s=$('.vs',b),c=$('.vc',s);$$('video').forEach(v=>v.pause());let v=$('video',s);
