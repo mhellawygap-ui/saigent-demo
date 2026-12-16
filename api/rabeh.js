@@ -1,6 +1,7 @@
 // Rabeh, the ReachGo AI guide. Streams a reply from Vercel AI Gateway.
 // On Vercel it signs in with the project's own OIDC token, so there is no key to store.
-// Optional variables: RABEH_MODEL (any AI Gateway model), AI_GATEWAY_API_KEY.
+// Without a payment card on the Vercel team, add GEMINI_API_KEY (free key from Google AI Studio) and he uses that instead.
+// Optional variables: RABEH_MODEL and RABEH_GEMINI_MODEL (comma-separated, tried in order), AI_GATEWAY_API_KEY.
 import { KB, PATHS } from './_kb.js';
 export const config = { maxDuration: 30 };
 const MOODS = 'smile, laugh, surprised, thinking, wink, confident, excited, focused, working, idea';
@@ -44,6 +45,13 @@ function limited(ip) { // per warm instance: a speed bump, not a guarantee
   if (h.filter(t => now - t < 6e4).length >= 10 || h.length >= 60) return true;
   h.push(now); hits.set(ip, h); return false;
 }
+const rest = new Map(), split = (v, d) => (v || d).split(',').map(x => x.trim()).filter(Boolean);
+function routes(req) {
+  const e = process.env, gw = e.AI_GATEWAY_API_KEY || req.headers['x-vercel-oidc-token'], out = [];
+  if (gw) for (const model of split(e.RABEH_MODEL, 'anthropic/claude-haiku-5.5,google/gemini-3.5-flash-lite')) out.push({ id: 'v' + model, model, key: gw, url: (e.RABEH_GATEWAY || 'https://ai-gateway.vercel.sh') + '/v1/chat/completions' });
+  if (e.GEMINI_API_KEY) for (const model of split(e.RABEH_GEMINI_MODEL, 'gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.6-flash')) out.push({ id: 'g' + model, model, key: e.GEMINI_API_KEY, extra: { reasoning_effort: 'low' }, url: (e.RABEH_GEMINI || 'https://generativelanguage.googleapis.com/v1beta/openai') + '/chat/completions' });
+  const ready = out.filter(x => (rest.get(x.id) || 0) < Date.now()); return ready.length ? ready : out;
+}
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   const o = req.headers.origin; let same = !o; try { same = same || new URL(o).host === req.headers.host } catch {}
@@ -55,16 +63,20 @@ export default async function handler(req, res) {
     .map(x => ({ role: x.role, content: x.content.slice(0, x.role === 'user' ? 1200 : 2500) }));
   while (m.length && m[0].role !== 'user') m.shift();
   if (!m.length || m[m.length - 1].role !== 'user') return res.status(400).json({ error: 'messages' });
-  const key = process.env.AI_GATEWAY_API_KEY || req.headers['x-vercel-oidc-token'];
-  if (!key) return res.status(503).json({ error: 'offline' });
+  const list = routes(req);
+  if (!list.length) return res.status(503).json({ error: 'offline' });
   const page = PATHS.includes(b.page) ? b.page : '/', stop = new AbortController();
   res.on('close', () => stop.abort());
   try {
-    const r = await fetch((process.env.RABEH_GATEWAY || 'https://ai-gateway.vercel.sh') + '/v1/chat/completions', {
-      method: 'POST', signal: stop.signal, headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
-      body: JSON.stringify({ model: process.env.RABEH_MODEL || 'anthropic/claude-haiku-5.5', stream: true, max_tokens: 700,
-        messages: [{ role: 'system', content: SYSTEM }, { role: 'system', content: `The visitor is on the page ${page} of the ${b.lang === 'ar' ? 'Arabic' : 'English'} site.` }, ...m] }) });
-    if (!r.ok || !r.body) { console.error('rabeh gateway', r.status, (await r.text()).slice(0, 300)); return res.status(503).json({ error: 'offline' }); }
+    const messages = [{ role: 'system', content: SYSTEM + `\n\nThe visitor is on the page ${page} of the ${b.lang === 'ar' ? 'Arabic' : 'English'} site.` }, ...m];
+    let r; // the first service that answers wins; one that refuses is left alone for a while
+    for (const x of list) {
+      r = await fetch(x.url, { method: 'POST', signal: stop.signal, headers: { authorization: 'Bearer ' + x.key, 'content-type': 'application/json' },
+        body: JSON.stringify({ model: x.model, stream: true, max_tokens: 900, ...x.extra, messages }) });
+      if (r.ok && r.body) break;
+      console.error('rabeh', x.model, r.status, (await r.text()).slice(0, 200)); rest.set(x.id, Date.now() + (r.status === 429 ? 6e4 : 3e5)); r = null;
+    }
+    if (!r) return res.status(503).json({ error: 'offline' });
     res.statusCode = 200; res.setHeader('content-type', 'text/plain; charset=utf-8'); res.setHeader('cache-control', 'no-store');
     const d = new TextDecoder(); let buf = '';
     for await (const c of r.body) {

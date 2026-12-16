@@ -16,7 +16,7 @@ writeKb(pages,all.slice(pages.length));used.add('hero');
 fs.copyFileSync('src/rabeh.css',D+'/rabeh.css');
 fs.writeFileSync(D+'/rabeh.js',fs.readFileSync('src/rabeh.js','utf8').replace('__BRAIN__',()=>JSON.stringify(BRAIN)).replaceAll('__V__',ver(fs.readdirSync('src/art/rabeh').map(f=>'src/art/rabeh/'+f))).replace('__PATHS__',()=>JSON.stringify([...paths])).replace('__ICONS__',()=>JSON.stringify({x:ic('x'),send:ic('send-horizontal'),stop:ic('square'),wide:ic('maximize-2'),small:ic('minimize-2'),clear:ic('rotate-ccw'),arrow:ic('arrow-right')})));
 for(const f of fs.readdirSync('src/art/rabeh'))await sharp('src/art/rabeh/'+f).webp({quality:90}).toFile(`${D}/rabeh/${f.replace('png','webp')}`);
-await sharp('src/art/rabeh/smile.png').extract({left:128,top:44,width:212,height:212}).webp({quality:92}).toFile(D+'/rabeh/face.webp');
+await sharp('src/art/rabeh/smile.png').extract({left:256,top:88,width:424,height:424}).webp({quality:92}).toFile(D+'/rabeh/face.webp');
 // homepage illustration: the supplied artwork, uncropped, at its own size
 await sharp('src/art/hero.png').webp({quality:92,alphaQuality:100,smartSubsample:true}).toFile(D+'/img/hero-art.webp');
 fs.mkdirSync(D+'/img/mono',{recursive:true});for(const f of fs.readdirSync('src/art/mono'))await sharp('src/art/mono/'+f).webp({quality:94}).toFile(`${D}/img/mono/${f.replace('png','webp')}`);
