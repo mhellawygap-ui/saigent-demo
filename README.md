@@ -17,3 +17,8 @@ Remove the `X-Robots-Tag` header in `vercel.json`, the `robots` meta tag and the
 - He answers from the site's own text: the build writes it to `api/_kb.js`. After changing page text run `node build.mjs` and commit that file.
 - AI runs through Vercel AI Gateway with the project's own sign-in, so there is no key to store. The Vercel team needs a payment card on file. Until then he uses the ready-made answers in `src/rabeh.js`, marked as such.
 - Optional variable: `RABEH_MODEL` (default `anthropic/claude-haiku-5.5`).
+
+## Reviews, partners and videos
+- `src/reviews.mjs`: add a real, written-approved review to `REVIEWS` and the review cards replace the "judge us" cards everywhere. Put photos in `src/art/reviews/`.
+- Partners are in the same file. Phrase and Apollo are shown as text until their logo files and permission are in hand.
+- `src/videos.mjs`: paste each YouTube video id into `yt` and the page plays from YouTube. Until then it plays the copies in `src/video/`.

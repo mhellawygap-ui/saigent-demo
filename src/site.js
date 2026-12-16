@@ -30,3 +30,13 @@ $$('form.fm').forEach(f=>{const q=new URLSearchParams(location.search).get('topi
     b.disabled=false;$('.yes',o).hidden=!ok;$('.no',o).hidden=ok;
     $('pre',o).textContent=$$('label[data-k]',f).map(l=>l.dataset.k+': '+(d[$('input,select,textarea',l).name]||'')).join('\n');
     o.hidden=false;o.focus();o.scrollIntoView({block:'center'});if(ok)f.hidden=true})});
+
+$$('.rl').forEach(l=>{const n=$('.rn',l.parentNode),b=$$('button',n),s=()=>{const m=l.scrollWidth-l.clientWidth,x=Math.abs(l.scrollLeft);n.classList.toggle('one',m<8);b[0].disabled=x<8;b[1].disabled=x>m-8};
+  b.forEach(k=>k.addEventListener('click',()=>l.scrollBy({left:k.dataset.rv*l.firstElementChild.offsetWidth*(document.dir==='rtl'?-1:1),behavior:'smooth'})));l.addEventListener('scroll',s,{passive:true});addEventListener('resize',s);s()});
+const vplay=(b,at=0)=>{const s=$('.vs',b),c=$('.vc',s);$$('video').forEach(v=>v.pause());let v=$('video',s);
+  if(c){const u=c.dataset.play;if(u.startsWith('yt:')){s.dataset.yt=u.slice(3)}else{v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='metadata';v.src=u;s.replaceChildren(v);v.focus()}}
+  if(s.dataset.yt)s.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${s.dataset.yt}?autoplay=1&rel=0&start=${at}" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen title="${$('h3',b).textContent}"></iframe>`;
+  else{const go=()=>{v.currentTime=at};v.readyState?go():v.addEventListener('loadedmetadata',go,{once:true});v.play().catch(()=>{})}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-vid],[data-play],[data-seek]');if(!t)return;
+  if(t.dataset.vid){const p=t.closest('.vp');$$('video',p).forEach(v=>v.pause());$$('iframe',p).forEach(f=>f.src=f.src.replace('autoplay=1','autoplay=0'));$$('[data-vid]',p).forEach(b=>b.setAttribute('aria-pressed',b===t));$$('.vb',p).forEach(b=>b.hidden=b.dataset.vb!==t.dataset.vid)}
+  else vplay(t.closest('.vb'),+t.dataset.seek||0)});
