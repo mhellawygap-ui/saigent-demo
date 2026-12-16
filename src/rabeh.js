@@ -72,7 +72,7 @@ function md(t){const out=[];let li=null;const inl=s=>esc(s).replace(/\*\*(.+?)\*
 function parse(t){const go=[];let m=null;t=t.replace(/\[mood:\s*(\w+)\]/g,(_,x)=>{m=x;return''}).replace(/\[go:\s*([^|\]\s]+)\s*\|([^\]]+)\]/g,(_,u,l)=>{if(PATHS.has(u.split(/[?#]/)[0].replace(/(.)\/$/,'$1'))&&u[0]==='/'&&go.length<3)go.push([u,l.trim()]);return''}).replace(/\[(m|g)[^\]]*$/,'').replace(/\[$/,'');return{t:t.trim(),m,go}}
 function bubble(role,text){const d=el('div','rb-m '+role);d.dir='auto';d.innerHTML=`<span class="rb-sr">${role==='me'?L.me:L.name}: </span><div></div>`;fill(d,text,role);log.append(d);return d}
 function fill(d,text,role){const b=d.lastElementChild;if(role==='me'){b.textContent=text;return}const r=parse(text),ar=/[؀-ۿ]/.test(r.t.slice(0,60));d.dir=ar?'rtl':'ltr';d.lang=ar?'ar':'en';b.innerHTML=md(r.t)+(r.go.length?`<div class="rb-b">${r.go.map(([u,l])=>`<a href="${esc(u)}">${esc(l)}${ic.arrow}</a>`).join('')}</div>`:'');return r}
-const end=()=>{if(log)log.scrollTop=log.scrollHeight};
+const end=()=>{if(log)log.scrollTop=S.log.length?log.scrollHeight:0};
 function chips(){quick.innerHTML='';if(S.log.length)return;L.q.forEach(q=>{const b=el('button','',esc(q));b.type='button';b.dataset.q=q;quick.append(b)})}
 function paint(){log.innerHTML='';bubble('him',L.hi);S.log.forEach(m=>{const d=bubble(m.role==='user'?'me':'him',m.content);if(m.bk)note(d)});chips();end()}
 const note=d=>d.append(el('small','',L.bk));
