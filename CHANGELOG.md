@@ -1,6 +1,11 @@
 # Changes
 All on 16 December 2026, newest first. The code beside each version is its commit: open it on GitHub to see that version.
 
+## v0.8 (`a1cd775`) Rabeh, sharper
+- Ten drawings redrawn at double size; jacket matches the homepage picture
+- Short replies such as "yes" or "اه" continue the conversation
+- Live AI can use Vercel AI Gateway or a Google Gemini key
+
 ## v0.7 (`8ab410b`) Arabic on equal terms
 - 57 Arabic pages, one for each English page (there were 10)
 - Same drop-down menus and footer in both languages
