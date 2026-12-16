@@ -18,9 +18,9 @@ The build stops, and nothing is published, when:
 To add or change text: edit `src/pages.mjs`, run `node build.mjs`, then add the Arabic for each sentence it lists.
 
 ## Versions and going back
-Every published version is a commit on the branch `reachgo-website`, and the main ones are tagged (`git tag -n`). What changed is in `CHANGELOG.md`.
-- See an old version: `git checkout v0.5`
-- Bring it back: `git revert <commit>` for one change, or publish the old tag's commit from Vercel (Deployments > Promote)
+Every published version is a commit on the branch `reachgo-website`, and the main ones are listed with their commits in `CHANGELOG.md`.
+- See an old version: `git checkout <commit>`
+- Bring it back: `git revert <commit>` for one change, or publish the old version from Vercel (Deployments > Promote)
 - Work on something new in its own branch, then merge it into `reachgo-website`
 
 ## Switch on the forms
