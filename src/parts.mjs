@@ -3,7 +3,9 @@ export const a=(u,t,c='btn')=>`<a class="${c}" href="${u}">${t}${c==='btn'||c===
 export const T=(u='/demo')=>`<div class="row">${a('/start','Start free trial')}${a(u,'Book a demo','btn o')}</div>`;
 export const h=(x,t='h2')=>{const[p,q]=x.split('|');return`<${t}>${p}${q?`<em>${q}</em>`:''}</${t}>`};
 export const head=(t,s='')=>`<div class="head">${h(t)}${s?`<p>${s}</p>`:''}</div>`;
-export const hero=(o)=>`<section class="hero"><div class="w"><div>${o.eb?`<p class="eb">${o.eb}</p>`:''}${h(o.h,'h1')}<p class="lead">${o.p}</p>${o.cta??T()}${o.note?`<p class="note">${ic('circle-check')}${o.note}</p>`:''}</div>${o.art?`<div class="pic art"><img src="/img/hero-art.webp" width="1254" height="1254" alt="${o.art}" fetchpriority="high"><p class="dm">${o.artNote}</p></div>`:`<div class="pic">${img(o.img,'',1)}${o.chip||''}</div>`}</div></section>`;
+export const hero=(o)=>{const t=`${o.eb?`<p class="eb">${o.eb}</p>`:''}${h(o.h,'h1')}<p class="lead">${o.p}</p>${o.cta??T()}${o.note?`<p class="note">${ic('circle-check')}${o.note}</p>`:''}`;
+// only the homepage has a picture; every inner page gets a short, centred opening
+return o.art?`<section class="hero"><div class="w"><div>${t}</div><div class="pic art"><img src="/img/hero-art.webp" width="1254" height="1254" alt="${o.art}" fetchpriority="high"><p class="dm">${o.artNote}</p></div></div></section>`:`<section class="hero hc"><div class="w">${t}</div></section>`};
 export const chip=(b,s,c='a',i='')=>`<div class="chip ${c}"><div class="r">${i}<div><b>${b}</b><span>${s}</span></div></div></div>`;
 export const sc=n=>`<span class="sc" style="--p:${n}%">${n}</span>`;
 export const pts=x=>`<ul class="pt">${x.map(([i,t,d])=>`<li><span class="ic">${ic(i)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>`;
