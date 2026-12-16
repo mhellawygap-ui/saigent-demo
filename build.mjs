@@ -1,6 +1,8 @@
 import fs from 'node:fs';import sharp from 'sharp';import ExcelJS from 'exceljs';
 import {VOICES,voices} from './src/reviews.mjs';import {writeKb} from './src/kb.mjs';import {ic} from './src/lib.mjs';
 import {P,used} from './src/lib.mjs';import {pages} from './src/pages.mjs';import {arPages} from './src/ar.mjs';import {layout} from './src/layout.mjs';
+import {createHash} from 'node:crypto';import {BRAIN} from './src/brain.mjs';
+const ver=fs_=>{const h=createHash('md5');for(const f of fs_)h.update(fs.readFileSync(f));return h.digest('hex').slice(0,8)};
 const D='dist',all=[...pages,...arPages];
 fs.rmSync(D,{recursive:true,force:true});for(const d of ['img','fonts','downloads','rabeh'])fs.mkdirSync(`${D}/${d}`,{recursive:true});
 const paths=new Set(all.map(p=>p.path));
@@ -9,7 +11,7 @@ for(const f of ['site.css','site.js','favicon.svg'])fs.copyFileSync('src/'+f,`${
 // Rabeh: chat script, styles and ten poses
 writeKb(pages,arPages);used.add('hero');
 fs.copyFileSync('src/rabeh.css',D+'/rabeh.css');
-fs.writeFileSync(D+'/rabeh.js',fs.readFileSync('src/rabeh.js','utf8').replace('__PATHS__',()=>JSON.stringify([...paths])).replace('__ICONS__',()=>JSON.stringify({x:ic('x'),send:ic('send-horizontal'),stop:ic('square'),wide:ic('maximize-2'),small:ic('minimize-2'),clear:ic('rotate-ccw'),arrow:ic('arrow-right')})));
+fs.writeFileSync(D+'/rabeh.js',fs.readFileSync('src/rabeh.js','utf8').replace('__BRAIN__',()=>JSON.stringify(BRAIN)).replaceAll('__V__',ver(fs.readdirSync('src/art/rabeh').map(f=>'src/art/rabeh/'+f))).replace('__PATHS__',()=>JSON.stringify([...paths])).replace('__ICONS__',()=>JSON.stringify({x:ic('x'),send:ic('send-horizontal'),stop:ic('square'),wide:ic('maximize-2'),small:ic('minimize-2'),clear:ic('rotate-ccw'),arrow:ic('arrow-right')})));
 for(const f of fs.readdirSync('src/art/rabeh'))await sharp('src/art/rabeh/'+f).webp({quality:90}).toFile(`${D}/rabeh/${f.replace('png','webp')}`);
 await sharp('src/art/rabeh/smile.png').extract({left:128,top:44,width:212,height:212}).webp({quality:92}).toFile(D+'/rabeh/face.webp');
 // homepage illustration: the supplied artwork, uncropped, at its own size
@@ -43,3 +45,7 @@ for(const b of books){const wb=new ExcelJS.Workbook();for(const s of b.sheets){c
 let bad=[];for(const p of all){const h=fs.readFileSync(`${D}${p.path==='/'?'/index':p.path}.html`,'utf8');for(const[,u]of h.matchAll(/(?:href|src)="(\/[^"#?]*)/g))if(!paths.has(u)&&!fs.existsSync(D+u))bad.push(p.path+' -> '+u)}
 if(bad.length)throw Error('Broken links:\n'+[...new Set(bad)].join('\n'));
 console.log(`${all.length} pages, ${used.size} photographs, links OK`);
+// pictures are cached for a month, so each one carries its own version: a changed picture is a new address and nobody sees the old one
+{const seen={},walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):[d+'/'+e.name]);
+for(const f of walk(D).filter(f=>f.endsWith('.html'))){const t=fs.readFileSync(f,'utf8'),n=t.replace(/\/(?:img|video|rabeh)\/[\w\/.-]+\.(?:webp|jpg|png)(?!\?)|\/(?:site|rabeh)\.(?:css|js)(?!\?)/g,u=>fs.existsSync(D+u)?u+'?v='+(seen[u]??=ver([D+u])):u);if(n!==t)fs.writeFileSync(f,n)}}
+for(const b of BRAIN)for(const[u]of[...(b[4]||[]),...(b[5]||[])])if(!paths.has(u.split('?')[0]))throw Error('Rabeh links to a missing page: '+u);
