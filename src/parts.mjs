@@ -1,7 +1,7 @@
 import {ic,arr,img,M,composer} from './lib.mjs';
 export const a=(u,t,c='btn')=>`<a class="${c}" href="${u}">${t}${c==='btn'||c==='lk'?arr:''}</a>`;
 export const T=(u='/demo')=>`<div class="row">${a('/start','Start free trial')}${a(u,'Book a demo','btn o')}</div>`;
-export const h=(x,t='h2')=>{const[p,q]=x.split('|');return`<${t}>${p}${q?`<em>${q}</em>`:''}</${t}>`};
+export const h=(x,t='h2')=>{const[p,q]=x.split('|');return`<${t}>${p}${q?` <em>${q}</em>`:''}</${t}>`};
 export const head=(t,s='')=>`<div class="head">${h(t)}${s?`<p>${s}</p>`:''}</div>`;
 export const hero=(o)=>{const t=`${o.eb?`<p class="eb">${o.eb}</p>`:''}${h(o.h,'h1')}<p class="lead">${o.p}</p>${o.cta??T()}${o.note?`<p class="note">${ic('circle-check')}${o.note}</p>`:''}`;
 // only the homepage has a picture; every inner page gets a short, centred opening
