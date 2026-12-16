@@ -106,3 +106,5 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;
 /* inner page heroes: title and description each on one line, across the container */
 .hero.hc .w{max-width:none}@media(min-width:961px){.hero.hc h1{font-size:clamp(34px,3.9vw,54px);white-space:nowrap}.hero.hc h1 em{display:inline}.hero.hc .lead{max-width:none;text-wrap:pretty}}
 @media(min-width:961px) and (max-width:1199px){.hero.hc .lead{font-size:16.5px}}
+.mt li{opacity:.45;transition:opacity .2s}.mt li:hover{opacity:.8}
+.mt .m-pyramidfront img{height:62px}.mt .m-khalifa img{height:58px}
