@@ -1,0 +1,39 @@
+import fs from 'node:fs';import sharp from 'sharp';import ExcelJS from 'exceljs';
+import {writeKb} from './src/kb.mjs';import {ic} from './src/lib.mjs';
+import {P,used} from './src/lib.mjs';import {pages} from './src/pages.mjs';import {arPages} from './src/ar.mjs';import {layout} from './src/layout.mjs';
+const D='dist',all=[...pages,...arPages];
+fs.rmSync(D,{recursive:true,force:true});for(const d of ['img','fonts','downloads','rabeh'])fs.mkdirSync(`${D}/${d}`,{recursive:true});
+const paths=new Set(all.map(p=>p.path));
+for(const p of all){const f=p.path==='/'?'/index':p.path,o=`${D}${f}.html`;fs.mkdirSync(o.replace(/\/[^/]*$/,''),{recursive:true});fs.writeFileSync(o,layout(p,paths))}
+for(const f of ['site.css','site.js','favicon.svg'])fs.copyFileSync('src/'+f,`${D}/${f}`);
+// Rabeh: chat script, styles and ten poses
+writeKb(pages,arPages);used.add('hero');
+fs.copyFileSync('src/rabeh.css',D+'/rabeh.css');
+fs.writeFileSync(D+'/rabeh.js',fs.readFileSync('src/rabeh.js','utf8').replace('__PATHS__',()=>JSON.stringify([...paths])).replace('__ICONS__',()=>JSON.stringify({x:ic('x'),send:ic('send-horizontal'),stop:ic('square'),wide:ic('maximize-2'),small:ic('minimize-2'),clear:ic('rotate-ccw'),arrow:ic('arrow-right')})));
+for(const f of fs.readdirSync('src/art/rabeh'))await sharp('src/art/rabeh/'+f).webp({quality:90}).toFile(`${D}/rabeh/${f.replace('png','webp')}`);
+await sharp('src/art/rabeh/smile.png').extract({left:56,top:36,width:132,height:132}).webp({quality:92}).toFile(D+'/rabeh/face.webp');
+// homepage illustration: the supplied artwork, uncropped, at its own size
+await sharp('src/art/hero.png').webp({quality:92,alphaQuality:100,smartSubsample:true}).toFile(D+'/img/hero-art.webp');
+// official logo, rendered from vector at the original proportions
+await sharp('src/logo.svg',{density:72}).resize({width:640}).webp({quality:90}).toFile(D+'/logo.webp');
+// keep crawlers out until management approves indexing
+fs.writeFileSync(D+'/robots.txt','User-agent: *\nDisallow: /\n');
+const F='node_modules/@fontsource-variable/';
+for(const[a,b]of[['manrope/files/manrope-latin-wght-normal','manrope'],['inter/files/inter-latin-wght-normal','inter'],['cairo/files/cairo-arabic-wght-normal','cairo-ar']])fs.copyFileSync(F+a+'.woff2',`${D}/fonts/${b}.woff2`);
+// photographs: Pexels licence, resized and compressed here
+const C=process.env.VERCEL?'/tmp/px':'.cache';fs.mkdirSync(C,{recursive:true});
+const q=[...used];await Promise.all(Array.from({length:6},async()=>{for(let k;k=q.pop();){const id=P[k][0],f=`${C}/${id}.jpg`;
+  for(let t=0;!fs.existsSync(f);t++){const r=await fetch(`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`,{headers:{'user-agent':'Mozilla/5.0'}});if(r.ok)fs.writeFileSync(f,Buffer.from(await r.arrayBuffer()));else if(t>3)throw Error(`photo ${k} ${r.status}`);else await new Promise(s=>setTimeout(s,900*(t+1)))}
+  for(const w of [1440,720])await sharp(f).resize({width:w}).webp({quality:76}).toFile(`${D}/img/${k}-${w}.webp`)}}));
+await sharp(`${C}/${P.hero[0]}.jpg`).resize(1200,630,{fit:'cover'}).jpeg({quality:80}).toFile(D+'/share.jpg');
+// Academy workbooks
+const {books}=await import('./src/books.mjs');
+for(const b of books){const wb=new ExcelJS.Workbook();for(const s of b.sheets){const ws=wb.addWorksheet(s.name,{views:[{showGridLines:false}]});ws.columns=s.cols.map(w=>({width:w}));
+  ws.addRow([b.title]).font={name:'Arial',size:16,bold:true,color:{argb:'FF0A2254'}};ws.addRow([s.note]).font={name:'Arial',size:10,color:{argb:'FF667085'}};ws.addRow([]);
+  s.rows.forEach((r,i)=>{const x=ws.addRow(r.map(c=>typeof c==='string'&&c[0]==='='?{formula:c.slice(1),result:s.res?.[c]}:c));x.alignment={wrapText:true,vertical:'top'};x.eachCell(c=>{c.font={name:'Arial',size:11,bold:!i,color:{argb:i?'FF0A2254':'FFFFFFFF'}};c.border={bottom:{style:'thin',color:{argb:'FFDBE5F0'}}};if(!i)c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0A2254'}}});
+    if(i)(s.inputs||[]).forEach(c=>{const z=x.getCell(c);if(!(z.value&&z.value.formula))z.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEEF5FB'}}})})}
+  await wb.xlsx.writeFile(`${D}/downloads/${b.file}.xlsx`)}
+// fail the build on any broken internal link
+let bad=[];for(const p of all){const h=fs.readFileSync(`${D}${p.path==='/'?'/index':p.path}.html`,'utf8');for(const[,u]of h.matchAll(/(?:href|src)="(\/[^"#?]*)/g))if(!paths.has(u)&&!fs.existsSync(D+u))bad.push(p.path+' -> '+u)}
+if(bad.length)throw Error('Broken links:\n'+[...new Set(bad)].join('\n'));
+console.log(`${all.length} pages, ${used.size} photographs, links OK`);
