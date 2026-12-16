@@ -72,11 +72,11 @@ function paint(){log.innerHTML='';bubble('him',L.hi);S.log.forEach(m=>{const d=b
 const note=d=>d.append(el('small','',L.bk));
 const stop=()=>{if(ctl){ctl.abort();ctl=null;busy(false)}};
 function busy(o){P.classList.toggle('busy',o);snd.innerHTML=o?ic.stop:ic.send;snd.setAttribute('aria-label',o?L.stop:L.send);log.setAttribute('aria-busy',o)}
-async function ask(t){if(ctl)return;S.log.push({role:'user',content:t});save();chips();bubble('me',t);
+async function ask(t){if(ctl)return;S.log.push({role:'user',content:t});save();chips();const mine=bubble('me',t),top=()=>{log.scrollTop=Math.min(mine.getBoundingClientRect().top-log.getBoundingClientRect().top+log.scrollTop-14,log.scrollHeight)};
  const d=el('div','rb-m him wait','<div><i></i><i></i><i></i></div>');log.append(d);end();
  const c=ctl=new AbortController();busy(true);face(/write|email|اكتب|رسال/i.test(t)?'working':'thinking');
  let txt='',bk=false,keep=true;const started=Date.now();
- const draw=()=>{const near=log.scrollHeight-log.scrollTop-log.clientHeight<90;if(d.classList.contains('wait')){if(!parse(txt).t)return;d.className='rb-m him';d.innerHTML=`<span class="rb-sr">${L.name}: </span><div></div>`}const r=fill(d,txt,'him');if(r.m)face(r.m);if(near)end()};
+ const draw=()=>{const near=log.scrollHeight-log.scrollTop-log.clientHeight<90;if(d.classList.contains('wait')){if(!parse(txt).t)return;d.className='rb-m him';d.innerHTML=`<span class="rb-sr">${L.name}: </span><div></div>`}const r=fill(d,txt,'him');if(r.m)face(r.m);if(near)top()};
  const tell=async s=>{await new Promise(r=>setTimeout(r,Math.max(0,900-(Date.now()-started))));const w=s.split(/(?<=\s)/);for(let i=0;i<w.length;i+=3){if(c.signal.aborted)return;txt+=w.slice(i,i+3).join('');draw();await new Promise(r=>setTimeout(r,28))}};
  try{if(Date.now()<off)throw 0;const r=await fetch('/api/rabeh',{method:'POST',signal:c.signal,headers:{'content-type':'application/json'},body:JSON.stringify({lang:AR?'ar':'en',page:A,messages:S.log.filter(m=>!m.x).slice(-14).map(({role,content})=>({role,content}))})});
   if(r.status===429){keep=false;await tell(L.slow)}else if(!r.ok||!r.body){off=Date.now()+3e5;bk=true;await tell(backup(t))}
@@ -84,7 +84,7 @@ async function ask(t){if(ctl)return;S.log.push({role:'user',content:t});save();c
  }catch(e){if(!c.signal.aborted){if(parse(txt).t){txt+='\n\n'+L.err.replace(/\[.*?\]/,'');draw()}else{bk=true;await tell(backup(t))}}}
  if(d.classList.contains('wait'))d.remove();if(bk&&parse(txt).t)note(d);
  if(parse(txt).t&&S.log.length)S.log.push({role:'assistant',content:txt,...(bk?{bk}:{}),...(keep?{}:{x:1})});S.log=S.log.slice(-40);save();
- if(ctl===c){ctl=null;busy(false);clearTimeout(idle);idle=setTimeout(()=>{if(!ctl)face('smile')},14000)}end()}
+ if(ctl===c){ctl=null;busy(false);clearTimeout(idle);idle=setTimeout(()=>{if(!ctl)face('smile')},14000)}}
 go.addEventListener('click',()=>show(true));tip.querySelector('.rb-tt').addEventListener('click',()=>show(true));
 tip.querySelector('.rb-tx').addEventListener('click',()=>{tip.hidden=true;S.tip=true;save();go.focus()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rabeh]');if(b){e.preventDefault();show(true);if(b.dataset.rabeh)ask(b.dataset.rabeh)}});
