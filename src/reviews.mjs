@@ -1,6 +1,7 @@
 // CUSTOMER REVIEWS. Add only real, written-approved quotes. As soon as one exists, the review cards replace the "judge us" cards.
 // { name:'', role:'', company:'', type:'Sales leader', typeAr:'قائد مبيعات', photo:'file in src/art/reviews/', quote:'', quoteAr:'', stat:'', statLabel:'', statLabelAr:'', approved:true }
 export const REVIEWS=[];
+import {VOICES} from './voices.mjs';export {VOICES};
 import {ic,arr} from './lib.mjs';import {h} from './parts.mjs';
 const T={en:{
  h:'Don’t take our word for it.|Test us for yourself.',p:'ReachGo is new, so we have no customer quotes to show yet. Here is what each team should hold us to during the trial.',big:'14',unit:'days',bl:'to judge us on your own market, in the proposed trial',
@@ -16,6 +17,10 @@ ar:{
  ['مؤسس شركة','rocket','هل أستطيع ذلك دون توظيف؟','ابدأ من حساب فارغ حتى حملة جاهزة للمراجعة، بمفردك.','7','خطوات من تحديد العميل إلى الرد'],
  ['صاحب وكالة','building-2','هل يمكنني أن أُري عميلي كيف يعمل؟','افتح أي عميل محتمل واعرض الدرجة والسبب والتكلفة. يجب أن يكون كل شيء واضحًا من أول مرة.','1','شاشة للدرجة والسبب والتكلفة'],
  ['قائد تسويق','languages','هل تبدو العربية طبيعية؟','اكتب الطلب نفسه باللغتين، واطلب من زميل يتحدث العربية أن يقرأ الرسالة بصوت عالٍ.','2','لغتان من طلب واحد']]}};
+const DR=process.env.SHOW_DRAFTS==='1'||process.env.VERCEL_ENV==='preview';
+const VT={en:{h:'What our colleagues|say about ReachGo.',p:'These are colleagues from Teqneyat Group, the group ReachGo belongs to. They are not customer reviews.',tag:'Teqneyat Group colleague',d:'Draft, awaiting approval',a:'Colleague comments',x:'Reviews and trust'},ar:{h:'ماذا يقول زملاؤنا|عن ReachGo.',p:'هذه آراء زملاء من مجموعة تقنيات التي تنتمي إليها ReachGo، وليست آراء عملاء.',tag:'زميل من المجموعة',d:'مسودة بانتظار الموافقة',a:'آراء الزملاء',x:'الآراء والثقة'}};
+export function voices(l='en',full){const a=l==='ar',t=VT[l],o=T[l],R=VOICES.filter(v=>v.approved||DR);if(!R.length)return'';
+ return`<section class="rvs vo${full?' ice':''}" id="voices"><div class="w"><div class="rt"><div>${h(t.h)}<p class="lead">${t.p}</p></div></div><ul class="rl" tabindex="0" aria-label="${t.a}">${R.map(v=>`<li class="rv"><span class="ey">${a&&v.f?'زميلة من المجموعة':t.tag}</span><img src="/img/voices/${v.id}.webp" width="112" height="112" alt="${a?v.nameAr:v.name}" loading="lazy"><h3>${a?v.nameAr:v.name}</h3><small>${a?v.roleAr:v.role}<br><bdi>${v.company}</bdi></small><blockquote>${a?`«${v.quoteAr}»`:`“${v.quote}”`}</blockquote>${v.approved?'':`<p class="drf">${t.d}</p>`}</li>`).join('')}</ul><div class="rn">${full?'':`<a class="lk" href="${a?'/ar':''}/customers">${t.x}${arr}</a>`}<span></span><button type="button" data-rv="-1" aria-label="${o.prev}">${ic(a?'arrow-right':'arrow-left')}</button><button type="button" data-rv="1" aria-label="${o.next}">${ic(a?'arrow-left':'arrow-right')}</button></div></div></section>`}
 export function reviews(l='en',full){const t=T[l],R=REVIEWS.filter(r=>r.approved),a=l==='ar',real=R.length>0;
  const cards=real?R.map(r=>`<li class="rv"><span class="ey">${a?r.typeAr:r.type}</span><img src="/img/reviews/${r.photo}" width="112" height="112" alt="" loading="lazy"><b>${r.name}</b><small>${r.role}, ${r.company}</small><blockquote>${a?r.quoteAr||r.quote:r.quote}</blockquote>${r.stat?`<p class="st8"><strong>${r.stat}</strong>${a?r.statLabelAr||r.statLabel:r.statLabel}</p>`:''}</li>`)
  :t.j.map(([ty,i,q,d,n,nl])=>`<li class="rv"><span class="ey">${ty}</span><span class="av">${ic(i)}</span><h3>${q}</h3><p class="d">${d}</p><p class="st8"><strong>${n}</strong>${nl}</p></li>`);

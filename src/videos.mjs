@@ -1,12 +1,11 @@
 // PRODUCT VIDEOS. Paste the YouTube video id into `yt` after upload: the page then plays from YouTube instead of the site's own copy.
-// Unlisted copies on YouTube (full screen recording, with browser and taskbar): english Z_xZ1yPAE1c, egyptian q_QLk7wdDlI, gulf sPA-tOTtDHg.
-// `yt` stays empty because the site's own copies are the cropped ones.
+// Unlisted on YouTube until launch. Empty `yt` to go back to the site's own copy.
 import {ic,arr} from './lib.mjs';import {h} from './parts.mjs';
 export const CHANNEL='https://www.youtube.com/@ReachGo';
 export const V=[
-{id:'english',file:'reachgo-product-tour-english.mp4',yt:'',lang:'en',d:'9:10',t:'Full product tour in English',ta:'جولة كاملة بالإنجليزية',l:'English',la:'الإنجليزية',c:[0,145,210,252,288,462]},
-{id:'egyptian',file:'reachgo-product-tour-arabic-egyptian.mp4',yt:'',lang:'ar',d:'7:23',t:'Full product tour in Egyptian Arabic',ta:'جولة كاملة بالمصري',l:'Arabic, Egyptian',la:'العربية، مصري',c:[0,108,168,204,223,366]},
-{id:'gulf',file:'reachgo-product-tour-arabic-gulf.mp4',yt:'',lang:'ar',d:'7:44',t:'Full product tour in Gulf Arabic',ta:'جولة كاملة باللهجة الخليجية',l:'Arabic, Gulf',la:'العربية، خليجي',c:[0,114,174,216,240,384]}];
+{id:'english',file:'reachgo-product-tour-english.mp4',yt:'e52OM5V_pwM',lang:'en',d:'9:10',t:'Full product tour in English',ta:'جولة كاملة بالإنجليزية',l:'English',la:'الإنجليزية',c:[0,145,210,252,288,462]},
+{id:'egyptian',file:'reachgo-product-tour-arabic-egyptian.mp4',yt:'GbTNIKj47Ys',lang:'ar',d:'7:23',t:'Full product tour in Egyptian Arabic',ta:'جولة كاملة بالمصري',l:'Arabic, Egyptian',la:'العربية، مصري',c:[0,108,168,204,223,366]},
+{id:'gulf',file:'reachgo-product-tour-arabic-gulf.mp4',yt:'A5yMilIAvmY',lang:'ar',d:'7:44',t:'Full product tour in Gulf Arabic',ta:'جولة كاملة باللهجة الخليجية',l:'Arabic, Gulf',la:'العربية، خليجي',c:[0,114,174,216,240,384]}];
 const CH={en:['Welcome','Define your ideal customer','Find people','Check your leads','Build and launch a campaign','Set up your workspace'],ar:['البداية','حدّد عميلك المثالي','ابحث عن الأشخاص','راجع العملاء المحتملين','أنشئ حملة وأطلقها','جهّز مساحة العمل']};
 const mm=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
 export const player=(l='en')=>{const a=l==='ar',o=a?[V[1],V[2],V[0]]:V;return`<div class="vp"><div class="vt sg" role="group" aria-label="${a?'لغة الفيديو':'Video language'}">${o.map((v,i)=>`<button type="button" data-vid="${v.id}" aria-pressed="${!i}">${a?v.la:v.l}</button>`).join('')}</div>${o.map((v,i)=>`<div class="vb" data-vb="${v.id}"${i?' hidden':''}><div class="vs"><button type="button" class="vc" data-play="${v.yt?'yt:'+v.yt:'/video/'+v.file}" aria-label="${a?'شغّل':'Play'}: ${a?v.ta:v.t}"><img src="/video/poster-${v.id}.webp" width="1280" height="720" alt="" loading="lazy"><span class="pb2">${ic('play')}</span><span class="du">${v.d}</span></button></div><div class="vx"><h3>${a?v.ta:v.t}</h3><ol>${CH[l].map((c,n)=>`<li><button type="button" data-seek="${v.c[n]}"><span>${mm(v.c[n])}</span>${c}</button></li>`).join('')}</ol></div></div>`).join('')}</div>`};

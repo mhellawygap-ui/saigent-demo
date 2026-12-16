@@ -1,5 +1,5 @@
 import fs from 'node:fs';import sharp from 'sharp';import ExcelJS from 'exceljs';
-import {writeKb} from './src/kb.mjs';import {ic} from './src/lib.mjs';
+import {VOICES,voices} from './src/reviews.mjs';import {writeKb} from './src/kb.mjs';import {ic} from './src/lib.mjs';
 import {P,used} from './src/lib.mjs';import {pages} from './src/pages.mjs';import {arPages} from './src/ar.mjs';import {layout} from './src/layout.mjs';
 const D='dist',all=[...pages,...arPages];
 fs.rmSync(D,{recursive:true,force:true});for(const d of ['img','fonts','downloads','rabeh'])fs.mkdirSync(`${D}/${d}`,{recursive:true});
@@ -15,6 +15,7 @@ await sharp('src/art/rabeh/smile.png').extract({left:86,top:36,width:132,height:
 // homepage illustration: the supplied artwork, uncropped, at its own size
 await sharp('src/art/hero.png').webp({quality:92,alphaQuality:100,smartSubsample:true}).toFile(D+'/img/hero-art.webp');
 fs.mkdirSync(D+'/img/logos',{recursive:true});for(const f of fs.readdirSync('src/art/logos'))await sharp('src/art/logos/'+f).webp({quality:94}).toFile(`${D}/img/logos/${f.replace('png','webp')}`);
+if(voices()){fs.mkdirSync(D+'/img/voices',{recursive:true});for(const v of VOICES.filter(v=>voices().includes('/'+v.id+'.webp')))await sharp(`src/art/voices/${v.id}.jpg`).webp({quality:90}).toFile(`${D}/img/voices/${v.id}.webp`)}
 if(fs.existsSync('src/art/reviews')){fs.mkdirSync(D+'/img/reviews',{recursive:true});for(const f of fs.readdirSync('src/art/reviews'))fs.copyFileSync('src/art/reviews/'+f,`${D}/img/reviews/${f}`)}
 // product videos and posters
 fs.mkdirSync(D+'/video',{recursive:true});for(const f of fs.readdirSync('src/video'))f.endsWith('.mp4')?fs.copyFileSync('src/video/'+f,`${D}/video/${f}`):await sharp('src/video/'+f).webp({quality:84}).toFile(`${D}/video/${f.replace('jpg','webp')}`);
