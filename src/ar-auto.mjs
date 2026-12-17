@@ -1,9 +1,9 @@
 // Builds the Arabic copy of every English page that has no hand-made Arabic page, so both languages always have the same pages and sections.
 // Words come from ar-text.mjs. Product pictures and screens are swapped for their Arabic versions. Missing Arabic stops the build.
 import {AR} from './ar-text.mjs';import {swap,blocks} from './balance.mjs';import {art} from './platform-art.mjs';import {screenAr} from './screens-ar.mjs';import {scoreAr} from './ar.mjs';import {composer} from './parts.mjs';
-import {player} from './videos.mjs';import {voices,reviews,partners,badges} from './reviews.mjs';import {arPages as hand} from './ar.mjs';
+import {player} from './videos.mjs';import {voices,reviews,partners,badges,oneVoice} from './reviews.mjs';import {logos} from './flow.mjs';import {arPages as hand} from './ar.mjs';
 // blocks that already exist in both languages
-const PAIRS=[player,badges,...[[0],[1],[0,1],[1,1]].map(x=>l=>voices(l,...x)),...[[],[1]].map(x=>l=>reviews(l,...x)),...[[''],['ice']].map(x=>l=>partners(l,...x))].map(f=>[f('en'),f('ar')]).filter(x=>x[0]);
+const PAIRS=[player,badges,oneVoice,logos,...[[0],[1],[0,1],[1,1]].map(x=>l=>voices(l,...x)),...[[],[1]].map(x=>l=>reviews(l,...x)),...[[''],['ice']].map(x=>l=>partners(l,...x))].map(f=>[f('en'),f('ar')]).filter(x=>x[0]);
 const miss=new Map(),norm=s=>s.replace(/\s+/g,' ').trim();
 const word=(s,at)=>{const k=norm(s);if(!/[A-Za-z]/.test(k))return s;const t=AR[k];if(t===undefined){if(!miss.has(k))miss.set(k,at);return s}return s.replace(/^(\s*)[\s\S]*?(\s*)$/,(_,a,b)=>a+t+b)};
 const PREVIEW={'ICP Library':'icp','Prospect Finder':'finder',Campaigns:'campaigns',Settings:'mailboxes',Inbox:'inbox',Analytics:'analytics',Leads:'leads'};

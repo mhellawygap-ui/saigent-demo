@@ -40,3 +40,6 @@ const ISO=[['iso9001','Bayantech: ISO 9001:2015',133,44],['iso17100','Bayantech:
 const LOGO={bayantech:[900,246]};
 const lg=(f,n,w,h)=>`<img src="/img/logos/${f}.webp" width="${w}" height="${h}" alt="${n}" loading="lazy">`;
 export const partners=(l,c='')=>{const t=PA[l];return`<section class="${c}" id="partners"><div class="w"><div class="head">${h(t.h)}<p>${t.p}</p></div><ul class="pa">${t.i.map(([n,r,d])=>`<li><div class="lo">${n==='Apollo'?`<span class="ap" lang="en" dir="ltr">${lg('apollo','',512,512)}<b>Apollo</b></span>`:lg(n.toLowerCase(),n==='bayantech'?'Bayantech':n,...LOGO[n])}</div><span class="ey">${r}</span><p>${d}</p>${n==='bayantech'?`<div class="iso" dir="ltr">${ISO.map(x=>lg(...x)).join('')}</div>`:''}</li>`).join('')}</ul></div></section>`};
+
+// one approved quote beside the sign-up box, with the company relationship stated
+export const oneVoice=l=>{const a=l==='ar',v=VOICES.find(v=>v.id==='hala'&&v.approved);return v?`<figure class="sq"><blockquote>${a?`«${v.quoteAr}»`:`“${v.quote}”`}</blockquote><figcaption><img src="/img/voices/${v.id}.webp" width="56" height="56" alt=""><span><b>${a?v.nameAr:v.name}</b>${a?v.roleAr:v.role}${a?'، ':', '}<bdi>${v.company}</bdi><small>${a?'من شركات مجموعة ReachGo':'A company in the same group as ReachGo'}</small></span></figcaption></figure>`:''};

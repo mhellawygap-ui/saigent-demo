@@ -24,7 +24,7 @@ const cf=$('#calc');
 if(cf){const run=()=>{const v=n=>Math.max(0,+cf.elements[n].value||0),u=n=>Math.ceil(n-1e-9),f=n=>n.toLocaleString('en');
   const deals=u(v('target')/(v('deal')||1)),prop=u(deals/((v('win')||1)/100)),meet=u(prop/((v('prop')||1)/100)),rep=u(meet/((v('meet')||1)/100)),ppl=u(rep/((v('reply')||1)/100));
   Object.entries({deals,prop,meet,rep,ppl}).forEach(([k,n])=>$('#r-'+k).textContent=f(n))};cf.addEventListener('input',run);cf.addEventListener('submit',e=>e.preventDefault());run()}
-$$('form.fm').forEach(f=>{const q=new URLSearchParams(location.search).get('topic');if(q&&f.elements.topic)[...f.elements.topic.options].forEach(o=>{if(o.value===q)f.elements.topic.value=q});
+$$('form.fm').forEach(f=>{const w=new URLSearchParams(location.search).get('who');if(w&&f.elements.message&&f.closest('#trial')){f.elements.message.value=w.slice(0,200);f.elements.name.focus({preventScroll:true})}const q=new URLSearchParams(location.search).get('topic');if(q&&f.elements.topic)[...f.elements.topic.options].forEach(o=>{if(o.value===q)f.elements.topic.value=q});
   f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),o=$('.out',f.parentNode),b=$('[type=submit]',f);b.disabled=true;let ok=false;
     try{ok=(await fetch('/api/enquiry',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})).ok}catch{}
     b.disabled=false;$('.yes',o).hidden=!ok;$('.no',o).hidden=ok;

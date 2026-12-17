@@ -5,7 +5,8 @@ const arPages=handMade.filter(p=>['/ar','/ar/platform'].includes(p.path)); // th
 import {layout} from './src/layout.mjs';import {autoPages,arLinks,checkArabic} from './src/ar-auto.mjs';
 import {createHash} from 'node:crypto';import {BRAIN} from './src/brain.mjs';
 const ver=fs_=>{const h=createHash('md5');for(const f of fs_)h.update(fs.readFileSync(f));return h.digest('hex').slice(0,8)};
-const D='dist',all=[...pages,...arPages,...autoPages(pages,arPages)];
+import {ctas} from './src/cta.mjs';
+const D='dist',all=[...pages,...arPages,...autoPages(pages,arPages)];for(const p of all)p.body=ctas(p);
 fs.rmSync(D,{recursive:true,force:true});for(const d of ['img','fonts','downloads','rabeh'])fs.mkdirSync(`${D}/${d}`,{recursive:true});
 const paths=new Set(all.map(p=>p.path));
 for(const p of all){const f=p.path==='/'?'/index':p.path,o=`${D}${f}.html`;fs.mkdirSync(o.replace(/\/[^/]*$/,''),{recursive:true});const h=layout(p,paths);fs.writeFileSync(o,p.path==='/ar'||p.path.startsWith('/ar/')?arLinks(h,paths):h)}

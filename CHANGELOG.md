@@ -1,6 +1,12 @@
 # Changes
 Newest first, from 16 December 2026. The code beside each version is its commit: open it on GitHub to see that version.
 
+## v0.10 Free trial page and buttons
+- Trial page rebuilt: its own form, no site menu, first campaign in two hours
+- Every page's main button says what the visitor gets there (src/cta.mjs)
+- Closing banner asks who they want to reach and carries the answer to the form
+- Resources pictures show the topic
+
 ## v0.9 Rabeh, live eyes
 - He looks at the visitor, follows the pointer, reads along while you type and blinks
 - Still pictures where a browser cannot run it or the visitor prefers less motion
