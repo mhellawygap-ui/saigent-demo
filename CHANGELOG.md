@@ -1,5 +1,9 @@
 # Changes
-All on 16 December 2026, newest first. The code beside each version is its commit: open it on GitHub to see that version.
+Newest first, from 16 December 2026. The code beside each version is its commit: open it on GitHub to see that version.
+
+## v0.9 Rabeh, live eyes
+- He looks at the visitor, follows the pointer, reads along while you type and blinks
+- Still pictures where a browser cannot run it or the visitor prefers less motion
 
 ## v0.8 (`a1cd775`) Rabeh, sharper
 - Ten drawings redrawn at double size; jacket matches the homepage picture

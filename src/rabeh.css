@@ -1,6 +1,6 @@
 /* Rabeh, the AI guide */
 .rb{position:fixed;z-index:60;inset-inline-end:22px;bottom:22px;font-family:var(--b)}.rb [hidden],.rb[hidden]{display:none!important}.rb button{cursor:pointer}
-.rb-go{position:relative;width:72px;height:72px;border-radius:50%;border:3px solid #fff;background:linear-gradient(160deg,#cfe6ff,#d9f6f7);padding:0;box-shadow:0 10px 28px rgba(10,34,84,.24);transition:transform .18s}.rb-go img{width:100%;height:100%;border-radius:50%;object-fit:cover}.rb-go:hover{transform:translateY(-3px)}.rb-go:active{transform:scale(.96)}.rb-go i{position:absolute;inset-inline-end:1px;bottom:3px;width:16px;height:16px;border-radius:50%;background:#12a871;border:3px solid #fff}
+.rb-go{position:relative;width:72px;height:72px;border-radius:50%;border:3px solid #fff;background:linear-gradient(160deg,#cfe6ff,#d9f6f7);padding:0;box-shadow:0 10px 28px rgba(10,34,84,.24);transition:transform .18s}.rb-go img{width:100%;height:100%;border-radius:50%;object-fit:cover}.rb-go canvas,.rb-mv canvas{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}.rb-go canvas{border-radius:50%}.live>canvas{visibility:visible!important}.rb-go.live img{visibility:hidden}.live>img{visibility:hidden!important}.rb-go:hover{transform:translateY(-3px)}.rb-go:active{transform:scale(.96)}.rb-go i{position:absolute;inset-inline-end:1px;bottom:3px;width:16px;height:16px;border-radius:50%;background:#12a871;border:3px solid #fff}
 .rb-tip{position:absolute;bottom:12px;inset-inline-end:84px;display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(10,34,84,.14);animation:up .4s both;white-space:nowrap}.rb-tip button{background:none;border:0;min-height:44px}.rb-tt{padding:0 4px 0 16px;font-weight:600;font-size:15px}[dir=rtl] .rb-tt{padding:0 16px 0 4px}.rb-tx{width:40px;display:grid;place-items:center;color:var(--gray)}.rb-tx svg{width:16px}
 .rb-p{padding:0;position:fixed;inset-inline-end:22px;bottom:22px;width:392px;height:min(660px,100dvh - 44px);background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 70px rgba(10,34,84,.24);display:flex;flex-direction:column;overflow:hidden;animation:up .32s cubic-bezier(.2,.7,.2,1) both}
 .rb-stage{position:relative;flex:none;height:168px;overflow:hidden;background:radial-gradient(circle at 78% 0,#fff 0 60px,transparent 61px 96px,#ffffff80 97px 150px,transparent 151px),linear-gradient(160deg,#d5e8ff,#d8f5f6)}
@@ -18,7 +18,7 @@
 /* wide window: full-body Rabeh beside the chat */
 .rb-p.wide{inset:28px;margin:auto;width:auto;max-width:1120px;height:auto;max-height:820px;flex-direction:row;box-shadow:0 0 0 100vmax rgba(10,34,84,.5),0 24px 70px rgba(10,34,84,.3)}
 .wide .rb-stage{width:38%;height:auto;background:radial-gradient(ellipse 46% 5% at 50% 93.5%,#0a225422,transparent),linear-gradient(180deg,transparent 87%,#c9dff5 87.2%,#dcebfa),radial-gradient(circle at 88% 4%,#fff 0 90px,transparent 91px 140px,#ffffff80 141px 210px,transparent 211px),linear-gradient(170deg,#d5e8ff,#d8f5f6)}
-.wide .rb-fig{display:grid;place-items:end center;padding-bottom:7%;transform:translateX(calc(var(--lx,0)*9px));transition:transform .4s ease-out}.wide .rb-mv{position:relative;left:auto;top:auto;margin:0;width:auto;height:min(92%,690px)}.wide .rb-say{inset-inline-start:22px;top:22px;max-width:190px;font-size:15px}
+.wide .rb-fig{display:grid;place-items:end center;padding-bottom:7%;}.wide .rb-mv{position:relative;left:auto;top:auto;margin:0;width:auto;height:min(92%,690px)}.wide .rb-say{inset-inline-start:22px;top:22px;max-width:190px;font-size:15px}
 .wide .rb-log{padding:26px 28px;gap:16px}.wide .rb-m{font-size:16px;max-width:min(88%,60ch)}.wide .rb-q{padding:0 28px 16px}.wide form{padding:14px 24px 8px}.wide .rb-main header{padding-block:14px}.wide .rb-main header b{font-size:20px}
 .rb-lock{overflow:hidden}
 /* how he moves: whole-figure moves only, no stretching, so the drawing never warps */
@@ -29,6 +29,5 @@
 @media(max-width:560px){.rb{inset-inline-end:14px;bottom:14px}.rb-go{width:64px;height:64px}.rb-tip{inset-inline-end:74px}.rb-p{inset:0;width:auto;height:100dvh;border-radius:0;border:0}.rb-stage{height:132px}.rb-mv{width:188px;margin-left:-94px}.rb-p.wide .rb-mv{margin:0}}
 @media(max-width:900px) and (max-height:760px){.wide .rb-stage{height:25dvh;min-height:130px}}
 @media(max-height:620px){.rb-p:not(.wide) .rb-stage{height:104px}}
-@media(prefers-reduced-motion:reduce){.wide .rb-fig{transform:none}}
 /* homepage illustration, shown whole */
 .pic.art{position:relative}.pic.art>img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:0}.pic.art .dm{text-align:center;margin-top:0}

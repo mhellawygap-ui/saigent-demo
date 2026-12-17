@@ -28,27 +28,29 @@ function backup(t){const sm=small(t);if(sm)return sm;const ar=/[؀-ۿ]/.test(t),
  TERMS.forEach((T,i)=>{let s=0;for(const[x,en]of T){const n=x.split(' ').length,ok=en?q.includes(' '+x+' '):n>1?q.includes(x)||q2.includes(x):q.includes(' '+x)||q2.includes(' '+x.replace(/^ال(?=.{3})/,''));if(ok)s=Math.max(s,n*10+x.length/4)+(s?1:0)}if(!BRAIN[i][4])s*=.2;if(s>best){best=s;hit=BRAIN[i]}});
  if(!hit)return ar?'[mood:thinking]مش لاقي إجابة جاهزة للسؤال ده، ومش هخمّن. جرّب تسألني عن معنى مصطلح زي ICP، أو الأسعار، أو خطوات البداية، أو كتابة رسالة. ولو سؤالك خاص، الفريق يرد عليك.\n[go:/contact|تواصل معنا]':"[mood:thinking]I don't have a ready answer for that one, and I won't guess. Try me on what a term means, like ICP, or on prices, first steps or writing an email. For anything specific, the team can help.\n[go:/contact|Contact the team]\n[go:/help|Help center]";
  return`[mood:${hit[1]}]${hit[ar?3:2]}`+((hit[ar?5:4])||[]).map(([u,l])=>`\n[go:${u}|${l}]`).join('')}
+__LIVE__
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},ic=__ICONS__;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(){try{return JSON.parse(sessionStorage.getItem('rabeh'))||{}}catch{return{}}},set(v){try{sessionStorage.setItem('rabeh',JSON.stringify(v))}catch{}}};
-let S=Object.assign({open:false,wide:false,log:[],tip:false},store.get()),ctl=null,mood='',idle,built=false;
+let S=Object.assign({open:false,wide:false,log:[],tip:false},store.get()),ctl=null,mood='',idle,built=false,live=null,mini=null;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const save=()=>store.set(S);
 /* launcher */
-const root=el('div','rb');root.innerHTML=`<div class="rb-tip" hidden><button type="button" class="rb-tt">${L.tip}</button><button type="button" class="rb-tx" aria-label="${L.tipx}">${ic.x}</button></div><button type="button" class="rb-go" aria-haspopup="dialog" aria-expanded="false" aria-label="${L.open}"><img src="${pic('face')}" width="64" height="64" alt=""><i></i></button>`;
+const root=el('div','rb');root.innerHTML=`<div class="rb-tip" hidden><button type="button" class="rb-tt">${L.tip}</button><button type="button" class="rb-tx" aria-label="${L.tipx}">${ic.x}</button></div><button type="button" class="rb-go" aria-haspopup="dialog" aria-expanded="false" aria-label="${L.open}"><img src="${pic('face')}" width="64" height="64" alt=""><canvas aria-hidden="true"></canvas><i></i></button>`;
 document.body.append(root);
 const go=root.querySelector('.rb-go'),tip=root.querySelector('.rb-tip');let P,log,inp,fig,st,quick,snd;
 function build(){if(built)return;built=true;
  P=el('section','rb-p');P.setAttribute('role','dialog');P.setAttribute('aria-label',L.open);P.hidden=true;
- P.innerHTML=`<div class="rb-stage"><button type="button" class="rb-fig" aria-label="${L.poke}"><span class="rb-mv"><img alt="" width="968" height="2024"><img alt="" width="968" height="2024"><span class="rb-th"><i></i><i></i><i></i></span></span></button><p class="rb-say" hidden></p></div><div class="rb-main"><header><div><b>${L.name}${AR?'':' <span lang="ar">رابح</span>'}</b><span class="rb-st" role="status"></span></div><button type="button" data-a="clear" aria-label="${L.clear}" title="${L.clear}">${ic.clear}</button><button type="button" data-a="wide"></button><button type="button" data-a="close" aria-label="${L.close}" title="${L.close}">${ic.x}</button></header><div class="rb-log" role="log" aria-live="polite" aria-label="${L.log}" tabindex="0"></div><div class="rb-q"></div><form><textarea rows="1" maxlength="1200" aria-label="${L.ph}" placeholder="${L.ph}"></textarea><button type="submit" aria-label="${L.send}">${ic.send}</button></form><p class="rb-n">${L.note}</p></div>`;
+ P.innerHTML=`<div class="rb-stage"><button type="button" class="rb-fig" aria-label="${L.poke}"><span class="rb-mv"><canvas aria-hidden="true"></canvas><img alt="" width="968" height="2024"><img alt="" width="968" height="2024"><span class="rb-th"><i></i><i></i><i></i></span></span></button><p class="rb-say" hidden></p></div><div class="rb-main"><header><div><b>${L.name}${AR?'':' <span lang="ar">رابح</span>'}</b><span class="rb-st" role="status"></span></div><button type="button" data-a="clear" aria-label="${L.clear}" title="${L.clear}">${ic.clear}</button><button type="button" data-a="wide"></button><button type="button" data-a="close" aria-label="${L.close}" title="${L.close}">${ic.x}</button></header><div class="rb-log" role="log" aria-live="polite" aria-label="${L.log}" tabindex="0"></div><div class="rb-q"></div><form><textarea rows="1" maxlength="1200" aria-label="${L.ph}" placeholder="${L.ph}"></textarea><button type="submit" aria-label="${L.send}">${ic.send}</button></form><p class="rb-n">${L.note}</p></div>`;
  root.append(P);log=P.querySelector('.rb-log');inp=P.querySelector('textarea');fig=P.querySelector('.rb-mv');st=P.querySelector('.rb-st');quick=P.querySelector('.rb-q');snd=P.querySelector('[type=submit]');
- MOODS.forEach(m=>{new Image().src=pic(m)});
+ live=still?null:liveRabeh(fig.querySelector('canvas'));
+ if(live){fig.classList.add('live');live.blink();fig.querySelector('canvas').addEventListener('webglcontextlost',()=>{live=null;fig.classList.remove('live');const m=mood;mood='';since=0;face(m)});const later=window.requestIdleCallback||(f=>setTimeout(f,900));later(()=>live&&MOODS.forEach(m=>live.load(m).catch(()=>{})))}else MOODS.forEach(m=>{new Image().src=pic(m)});
  P.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const a=b.dataset.a;
   if(a==='close')show(false);if(a==='wide')size(!S.wide);if(a==='clear'){stop();S.log=[];save();paint();inp.focus()}
   if(b.classList.contains('rb-fig'))poke();if(b.dataset.q)ask(b.dataset.q)});
  P.querySelector('form').addEventListener('submit',e=>{e.preventDefault();if(ctl)return stop();const t=inp.value.trim();if(t){inp.value='';grow();ask(t)}});
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();if(!ctl)P.querySelector('form').requestSubmit()}});
  // he reads along while you type
- inp.addEventListener('input',()=>{grow();if(!ctl){const v=inp.value;face(v?'focused':'smile',1)}});
+ inp.addEventListener('input',()=>{grow();const r=inp.getBoundingClientRect();look(r.left+r.width/2,r.top+r.height/2,1400);if(!ctl){const v=inp.value;face(v?'focused':'smile',1)}});
  P.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();S.wide?size(false):show(false)}
   if(e.key==='Tab'&&P.getAttribute('aria-modal')){const f=[...P.querySelectorAll('button,a,textarea,[tabindex="0"]')].filter(x=>x.offsetParent),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
  paint()}
@@ -56,15 +58,20 @@ const grow=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeig
 const full=()=>S.wide||matchMedia('(max-width:560px)').matches;
 function modal(){const f=S.open&&full();document.documentElement.classList.toggle('rb-lock',f);f?P.setAttribute('aria-modal','true'):P.removeAttribute('aria-modal')}
 function size(w){S.wide=w;save();P.classList.toggle('wide',w);const b=P.querySelector('[data-a=wide]');b.innerHTML=w?ic.small:ic.wide;b.setAttribute('aria-label',w?L.small:L.wide);b.title=w?L.small:L.wide;modal();end()}
-function show(o,focus=true){build();S.open=o;S.tip=true;save();tip.hidden=true;P.hidden=!o;go.hidden=o;go.setAttribute('aria-expanded',o);size(S.wide);if(o){if(!mood)face('smile');if(focus)inp.focus()}else if(focus)go.focus()}
+function show(o,focus=true){build();S.open=o;S.tip=true;save();tip.hidden=true;P.hidden=!o;go.hidden=o;go.setAttribute('aria-expanded',o);size(S.wide);if(o&&live)live.wake();if(!o&&mini){mini.look();mini.wake()}if(o){if(!mood)face('smile');if(focus)inp.focus()}else if(focus)go.focus()}
 /* the character */
 // one look at a time: a new one waits until the last has been on screen for a moment, so he never flickers
 let since=0,wait,off=0;
 function face(m,quiet){if(!MOODS.includes(m))m='smile';clearTimeout(wait);const left=1100-(Date.now()-since);if(m!==mood&&mood&&left>0){wait=setTimeout(()=>face(m,quiet),left);return}
  clearTimeout(idle);if(m!=='smile'&&!ctl)idle=setTimeout(()=>{if(!ctl)face('smile')},quiet?6000:14000);if(m===mood)return;mood=m;since=Date.now();
- const[a,b]=fig.children,on=a.classList.contains('on')?a:b,nx=on===a?b:a;nx.src=pic(m);const sw=()=>{if(mood!==m)return;nx.classList.add('on');on.classList.remove('on');fig.dataset.m=m;st.textContent=L.st[m];fig.classList.remove('in');void fig.offsetWidth;fig.classList.add('in')};nx.decode?nx.decode().then(sw,sw):sw()}
+ const pop=()=>{fig.dataset.m=m;st.textContent=L.st[m];fig.classList.remove('in');void fig.offsetWidth;fig.classList.add('in')};
+ if(live){live.load(m).then(()=>{if(mood===m&&live)return live.set(m).then(pop)}).catch(()=>{if(live){live=null;fig.classList.remove('live');mood='';since=0;face(m)}});return}
+ const[a,b]=fig.querySelectorAll('img'),on=a.classList.contains('on')?a:b,nx=on===a?b:a;nx.src=pic(m);const sw=()=>{if(mood!==m)return;nx.classList.add('on');on.classList.remove('on');pop()};nx.decode?nx.decode().then(sw,sw):sw()}
 let pn=0,sayT;function poke(){if(Date.now()-since<900)return;const[,m,t]=L.pk[pn++%L.pk.length].match(/\[(\w+)\](.*)/);since=0;face(m);const s=P.querySelector('.rb-say');s.textContent=t;s.hidden=false;clearTimeout(sayT);sayT=setTimeout(()=>s.hidden=true,3800)}
-document.addEventListener('pointermove',e=>{if(fig&&S.open&&S.wide&&e.pointerType==='mouse'){const r=fig.getBoundingClientRect();fig.parentNode.style.setProperty('--lx',Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/innerWidth*2)).toFixed(2))}},{passive:true});
+// his eyes: they follow the pointer, drop to the box while you type, and come back to you when things are quiet
+let calm;const eyes=()=>S.open?live:mini,look=(x,y,ms=2600)=>{const e=eyes();if(!e)return;e.look(x,y);clearTimeout(calm);calm=setTimeout(()=>{const n=eyes();n&&n.look()},ms)};
+for(const t of['pointermove','pointerdown'])document.addEventListener(t,e=>look(e.clientX,e.clientY),{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{const e=eyes();e&&e.look()});
 /* messages */
 function md(t){const out=[];let li=null;const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*\*/g,'');
  t.split('\n').forEach(r=>{const x=r.trim(),n=x.match(/^(\d+|[٠-٩]+)[.)-]\s+(.*)/),b=x.match(/^[-•*]\s+(.*)/);
@@ -95,7 +102,9 @@ async function ask(t){if(ctl)return;S.log.push({role:'user',content:t});save();c
 go.addEventListener('click',()=>show(true));tip.querySelector('.rb-tt').addEventListener('click',()=>show(true));
 tip.querySelector('.rb-tx').addEventListener('click',()=>{tip.hidden=true;S.tip=true;save();go.focus()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rabeh]');if(b){e.preventDefault();show(true);if(b.dataset.rabeh)ask(b.dataset.rabeh)}});
-addEventListener('resize',()=>{if(built)modal()});
+addEventListener('resize',()=>{if(built)modal();const e=eyes();e&&e.wake()});
+// the round button has live eyes too
+if(!still)(window.requestIdleCallback||(f=>setTimeout(f,600)))(()=>{const c=go.querySelector('canvas'),m=liveRabeh(c,[256,88,424,424]);if(!m)return;m.set('smile').then(()=>{mini=m;go.classList.add('live');m.wake();m.blink()}).catch(()=>{});c.addEventListener('webglcontextlost',()=>{mini=null;go.classList.remove('live')})});
 // the chat follows the visitor from page to page; on phones it steps aside so the page can be read
 if(S.open){if(matchMedia('(max-width:560px)').matches||S.wide){S.open=false;S.wide=false;save()}else show(true,false)}
 if(!S.tip&&!S.open)setTimeout(()=>{if(!S.open&&!S.tip)tip.hidden=false},4500);
