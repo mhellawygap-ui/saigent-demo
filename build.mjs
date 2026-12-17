@@ -12,6 +12,9 @@ const paths=new Set(all.map(p=>p.path));
 for(const p of all){const f=p.path==='/'?'/index':p.path,o=`${D}${f}.html`;fs.mkdirSync(o.replace(/\/[^/]*$/,''),{recursive:true});const h=layout(p,paths);fs.writeFileSync(o,p.path==='/ar'||p.path.startsWith('/ar/')?arLinks(h,paths):h)}
 checkArabic();for(const p of pages)if(!paths.has('/ar'+(p.path==='/'?'':p.path)))throw Error('No Arabic page for '+p.path);
 for(const f of ['site.css','site.js','favicon.svg'])fs.copyFileSync('src/'+f,`${D}/${f}`);
+// names that belong to motion.css alone; if site.css or the pages start using one for something else, stop
+for(const k of ['motion','seen','hid','crt','pill','dot','cm','ha','arw','spk','dr','zoom'])if(new RegExp('\\.'+k+'\\b(?!-)').test(fs.readFileSync('src/site.css','utf8')))throw Error('Class name used twice: '+k);
+fs.appendFileSync(D+'/site.css',fs.readFileSync('src/motion.css'));fs.appendFileSync(D+'/site.js','\n'+fs.readFileSync('src/motion.js'));
 // Rabeh: chat script, styles and ten poses
 writeKb(pages,all.slice(pages.length));used.add('hero');
 fs.copyFileSync('src/rabeh.css',D+'/rabeh.css');
@@ -21,6 +24,7 @@ for(const f of fs.readdirSync('src/art/rabeh-live'))await sharp('src/art/rabeh-l
 for(const f of fs.readdirSync('src/art/rabeh'))await sharp('src/art/rabeh/'+f).webp({quality:90}).toFile(`${D}/rabeh/${f.replace('png','webp')}`);
 await sharp('src/art/rabeh/smile.png').extract({left:256,top:88,width:424,height:424}).webp({quality:92}).toFile(D+'/rabeh/face.webp');
 // homepage illustration: the supplied artwork, uncropped, at its own size
+fs.mkdirSync(D+'/img/hero',{recursive:true});for(const f of fs.readdirSync('src/art/hero').filter(f=>f.endsWith('.png')))await sharp('src/art/hero/'+f).webp({quality:90,alphaQuality:100,smartSubsample:true}).toFile(`${D}/img/hero/${f.replace('png','webp')}`);
 await sharp('src/art/hero.png').webp({quality:92,alphaQuality:100,smartSubsample:true}).toFile(D+'/img/hero-art.webp');
 fs.mkdirSync(D+'/img/mono',{recursive:true});for(const f of fs.readdirSync('src/art/mono'))await sharp('src/art/mono/'+f).webp({quality:94}).toFile(`${D}/img/mono/${f.replace('png','webp')}`);
 fs.mkdirSync(D+'/img/logos',{recursive:true});for(const f of fs.readdirSync('src/art/logos'))await sharp('src/art/logos/'+f).webp({quality:94}).toFile(`${D}/img/logos/${f.replace('png','webp')}`);

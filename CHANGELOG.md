@@ -1,6 +1,12 @@
 # Changes
 Newest first, from 16 December 2026. The code beside each version is its commit: open it on GitHub to see that version.
 
+## v0.11 Motion
+- Hero picture in living layers, typed headline, light behind the hero and dark sections
+- Product tour plays by itself, emails write themselves, numbers count, the loop lights up
+- All of it in src/motion.css and src/motion.js; still version for visitors who prefer less movement
+- Fixed: product tabs overlapped on the homepage since v0.10
+
 ## v0.10 Free trial page and buttons
 - Trial page rebuilt: its own form, no site menu, first campaign in two hours
 - Every page's main button says what the visitor gets there (src/cta.mjs)
