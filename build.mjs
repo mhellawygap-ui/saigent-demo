@@ -33,7 +33,7 @@ if(fs.existsSync('src/art/reviews')){fs.mkdirSync(D+'/img/reviews',{recursive:tr
 // product videos and posters
 fs.mkdirSync(D+'/video',{recursive:true});for(const f of fs.readdirSync('src/video'))f.endsWith('.mp4')?fs.copyFileSync('src/video/'+f,`${D}/video/${f}`):await sharp('src/video/'+f).webp({quality:84}).toFile(`${D}/video/${f.replace('jpg','webp')}`);
 // official logo, rendered from vector at the original proportions
-await sharp('src/logo.svg',{density:72}).resize({width:640}).webp({quality:90}).toFile(D+'/logo.webp');
+await sharp('src/art/logo.png').resize({width:720}).webp({quality:90}).toFile(D+'/logo.webp');
 // keep crawlers out until management approves indexing
 fs.writeFileSync(D+'/robots.txt','User-agent: *\nDisallow: /\n');
 const F='node_modules/@fontsource-variable/';
