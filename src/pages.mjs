@@ -2,7 +2,7 @@ import {videoPromo} from './videos.mjs';
 import {home} from './home.mjs';import {flow,logos} from './flow.mjs';import {voices,reviews,badges,partners,oneVoice} from './reviews.mjs';
 import {a,T,h,head,hero,chip,sc,pts,ben,steps,sec,two,faq,card,city,end,prev,form,ic,arr,img,M,composer,dm} from './parts.mjs';
 import {art,SCENE,flow7} from './platform-art.mjs';
-import {nums,numsSec,facts,board,boardSec,bar,vs,ba,trust} from './rich.mjs';
+import {nums,numsSec,facts,board,boardSec,bar,vs,ba,trust,roi,month} from './rich.mjs';
 import {APP} from './app.mjs';
 export const pages=[];const add=(path,title,desc,...b)=>pages.push({path,title,desc,body:b.join('')});
 const TRIAL='Free for 14 days. First campaign ready in two hours.';
@@ -80,7 +80,7 @@ const fit=`<div class="mk"><div class="mn" style="padding:24px"><h4>Ahmed Mansou
 
 const bil=`<div class="over">${img('saudi','im')}${composer()}</div>`;
 const bilT=h('Speak their language.|Earn their attention.')+`<p class="lead" style="margin-top:16px">Each buyer gets an email written in their own language, from your facts. Switch the sample and see both.</p><div class="sg" data-g="lang" style="margin-top:24px"><button type="button" data-v="en" aria-pressed="true">English</button><button type="button" data-v="ar" aria-pressed="false" lang="ar">العربية</button></div><div class="row">${a('/platform/write','See how AI writes','lk')}</div>`;
-const CT=[['/markets/saudi-arabia','riyadh','Saudi Arabia','For Saudi companies. Priced in riyals.'],['/markets/egypt','cairo','Egypt','For Egyptian companies selling to the Gulf and Europe.'],['/markets/uae','dubai','UAE','For UAE companies selling across the region.']];
+const CT=[['/markets/saudi-arabia','riyadh','For Saudi companies','Use ReachGo in Arabic, pay in riyals and reach buyers across the GCC, Europe and beyond.'],['/markets/egypt','cairo','For Egyptian companies','Use ReachGo at regional prices and sell to the Gulf, Europe and beyond.'],['/markets/uae','dubai','For UAE companies','Use ReachGo in 6 languages and reach buyers across the region and the world.']];
 add('/','More conversations, a brighter tomorrow','Find the right B2B buyers, reach them in 6 languages, including Arabic and English, and follow every reply in one workspace.',
 home('en',{hero:hero({eb:'B2B outreach in 6 languages',h:'More conversations,|a brighter tomorrow.',p:'Find the right buyers. Reach them in 6 languages, including Arabic and English. Move opportunities forward, in one workspace.',art:'Illustration: a ReachGo user at his laptop beside sample prospects, campaigns, replies and pipeline',note:TRIAL,cta:`<div class="row">${a('/start','Start free trial')}${a('/resources/videos','Watch the 9-minute tour','btn o')}</div>`}),
 logos:logos('en'),
@@ -92,7 +92,7 @@ score:sec(two(h('Know who fits,|and why.')+`<p class="lead" style="margin:16px 0
 control:sec(two(h('Outreach with control.')+pts([['shield-check','Protect your reputation','Emails are checked, sending is limited and a bad list pauses itself.'],['list-checks','Know why a lead fits','Every score comes with a reason you can read.'],['receipt-text','Know what you pay','Search is free. You approve each paid step first.']])+`<div class="row">${a('/trust','Read about trust and safety','lk')}</div>`,img('team5','im'),'f')+badges('en'),'ice'),
 sectors:sec(head('One workspace.|Many ways to grow.','Built for companies that sell to other companies.')+`<div class="g3">${[['sales-teams','team2','Sales teams','Give every rep a scored list and one inbox for replies.'],['marketing-teams','agency3','Marketing teams','Turn target accounts into conversations.'],['founders','founder','Founders & SMEs','One tool and one bill, from search to reply.'],['agencies','agency','Agencies','Run outreach for every client from one account.'],['professional-services','consult','Consulting, recruitment & services','Spend time on the few accounts that matter.'],['enterprise','board','Enterprise & government','Outreach shaped around your requirements.']].map(([s,k,t,d])=>card('/solutions/'+s,k,t,d)).join('')}</div>`),
 reviews:voices('en',0,1)||reviews('en'),
-markets:sec(head('ReachGo in your country','Local prices and support, with buyers across the region and the world.')+`<div class="g3">${CT.map(c=>city(...c)).join('')}</div>`),
+markets:sec(head('ReachGo for companies|in your country','Using ReachGo from Saudi Arabia, Egypt or the UAE? Get local prices, your language and support, and reach buyers across the GCC, the Middle East, Europe and beyond.')+`<div class="g3">${CT.map(c=>city(...c)).join('')}</div>`),
 pricing:sec(two(h('Plans for a founder or a sales floor')+`<p class="lead" style="margin-top:16px">One price covers the company. Proposed launch plans start at $19 a month, billed yearly.</p><div class="row">${a('/pricing','See prices')}${a('/pricing/credits-actions','How Credits and Actions work','btn o')}</div>`,img('founder','im'),'f'),'ice'),
 videos:videoPromo('en'),
 academy:sec(two(h('Learn GTM.|Build pipeline.')+`<p class="lead" style="margin-top:16px">ReachGo Academy is free B2B marketing and sales education, with exercises you can use at work. Seven courses are planned for launch.</p><div class="row">${a('/academy','Learn for free')}${a('/academy/templates','Get 4 free templates','btn o')}</div>`,img('wb2','im')),'band'),
@@ -147,11 +147,13 @@ for(const[s,n,who,t,p,k,k2,k3,b,mix,mt,lh,lp]of MKT){const rg=RGN.map((r,i)=>i?r
  numsSec('ReachGo in numbers',['reach','verify','reply','langs']),
  sec(head('Where '+who.toLowerCase().replace(/^uae/,'UAE').replace(/^saudi/,'Saudi').replace(/^egyptian/,'Egyptian')+' reach buyers','Start at home, then reach the rest of the region and the world from the same account.')+`<div class="g3 rgx">${rg.map(([i,t,d])=>`<div class="ben"><span class="ic">${ic(i)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`,'ice'),
  sec(head('Made for companies in '+nn)+ben(b)),
- sec(two(bilT,`<div class="over">${img(k2,'im')}${composer()}</div>`),'ice'),
+ roi(...{'saudi-arabia':['SAR',489,25000],egypt:['USD',85,5000],uae:['SAR',489,25000]}[s]),
+ sec(two(bilT,`<div class="over">${img(k2,'im')}${composer()}</div>`)),
  boardSec('Outreach by region','Where the replies came from. The numbers are a sample.',{t:mt,k:[['3,600','People contacted','In 5 regions',1],['5.3%','Reply rate','All regions',1],['4','Languages','Arabic, English, German, Italian'],['1.7%','Bounce rate','Under the 3% target']],p:[['People contacted by region',bar(mix.map(([l,v])=>[l,v,v+'%']))],['Reply rate by language',bar([['Arabic',6.0,'6.0%'],['English',4.9,'4.9%'],['German',4.4,'4.4%'],['Italian',4.1,'4.1%']])]]},''),
+ month(),
  sec(two(h(lh)+`<p class="lead" style="margin-top:16px">${lp}</p><div class="row">${a('/trust','How ReachGo helps','lk')}</div>`,img('focus','im'),'f'),'ice'),
  trust(),
- sec(head('ReachGo in other countries')+`<div class="g2">${CT.filter(c=>!c[0].endsWith(s)).map(c=>city(...c)).join('')}</div>`.replace('class="g2"','class="g2 ct"')),end(k3))}
+ sec(head('ReachGo for companies in other countries')+`<div class="g2">${CT.filter(c=>!c[0].endsWith(s)).map(c=>city(...c)).join('')}</div>`.replace('class="g2"','class="g2 ct"')),end(k3))}
 /* ---------- pricing ---------- */
 const PN=[['Starter','For founders and small teams','$19','$24',['1 user, $9 for each extra','250 Credits a month','2 mailboxes','3 customer profiles','Email support']],['Growth','For growing sales teams','$129','$159',['5 users','2,000 Credits a month','Unlimited mailboxes*','Unlimited customer profiles','Chat support and an onboarding call']],['Scale','For established sales teams','$349','$429',['15 users','6,000 Credits a month','Unlimited mailboxes*','Unlimited customer profiles','Named success manager']],['Enterprise','For complex organisations','From $1,500','From $1,500',['Unlimited users','20,000+ shared Credits','Mailboxes by agreement','Dedicated success manager','Agreed response times']]];
 add('/pricing','Pricing','Proposed ReachGo plans: Starter, Growth, Scale and Enterprise, with Credits for contacts and Actions for AI work.',
