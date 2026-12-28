@@ -13,7 +13,7 @@ export function toArabic(html,at){
  for(const[e,a]of PAIRS)html=html.split(e).map(x=>x).join(hold(a));
  // prices: Arabic readers see riyals first
  if(at==='/pricing'){const sar=hand.find(p=>p.path==='/ar/pricing').body.match(/<section id="plans"[\s\S]*?<\/section>/)[0];html=html.replace(/<section id="plans"[\s\S]*?<\/section>/,()=>hold(sar))}
- let h=swap(html,'mk',x=>{const p=x.match(/aria-label="ReachGo ([^"]+) preview/);if(p)return hold(at==='/platform/fit-scoring'?scoreAr.replace(/<p class="dm">[\s\S]*$/,''):screenAr(PREVIEW[p[1]]));return/data-l="en"/.test(x)?hold(composer(1)):x.replace('<div class="mk"','<div class="mk" dir="rtl" style="direction:rtl;text-align:right"')});
+ let h=swap(html,'mk',x=>{const p=x.match(/aria-label="ReachGo ([^"]+) preview/);if(p)return hold(/5 of 5 checks/.test(x)?scoreAr.replace(/<p class="dm">[\s\S]*$/,''):screenAr(PREVIEW[p[1]]));return/data-l="en"/.test(x)?hold(composer(1)):x.replace('<div class="mk"','<div class="mk" dir="rtl" style="direction:rtl;text-align:right"')});
  h=scenes(h).replace(/<svg data-scene[\s\S]*?<\/svg>(?=<div|<\/div>|[^<]|<\/a>)/g,x=>x);
  // pictures and icons carry no words to translate
  {let o='',i=0;for(;;){const a=h.indexOf('<svg',i);if(a<0){o+=h.slice(i);break}let d=0,m,re=/<svg\b|<\/svg>/g;re.lastIndex=a;while(m=re.exec(h)){d+=m[0]==='</svg>'?-1:1;if(!d)break}o+=h.slice(i,a)+hold(h.slice(a,m.index+6));i=m.index+6}h=o}
