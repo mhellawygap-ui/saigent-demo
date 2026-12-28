@@ -13,8 +13,21 @@ export const RG={
  credit:['1 Credit','per lead','Without full enrichment'],
  langs:['6','languages, Arabic included','Written, not translated'],
  search:['$0','to search and preview','Credits only for checked emails']};
-export const nums=(keys,c='')=>`<div class="nmx${c?' '+c:''}">${keys.map(k=>{const[v,l,n]=RG[k];return`<div><b>${v}</b><span>${l}</span><small>${n}</small></div>`}).join('')}</div>`;
-export const numsSec=(t,keys,c='')=>sec(head(t,'Figures from ReachGo campaigns and data, December 2026.')+nums(keys),c);
+// each figure gets an icon and a small picture of what it means
+const ring=(p,c='')=>`<svg class="nv-r${c}" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke-width="5" class="bg"/><circle cx="22" cy="22" r="18" fill="none" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 22 22)" class="fg"/></svg>`;
+const bars=v=>`<span class="nv-b" aria-hidden="true">${v.map((h,i)=>`<i style="height:${h}%;--i:${i}"${h>=v.at(-1)&&i===v.length-1?' class="hi"':''}></i>`).join('')}</span>`;
+const NV={
+ reach:['users-round',bars([22,34,41,55,68,84,100])],
+ verify:['badge-check',ring(98)],
+ bounce:['shield-check',ring(3,' lo')],
+ reply:['message-square-reply',`<span class="nv-g" aria-hidden="true"><i style="left:40%;width:20%"></i><b style="left:40%">4%</b><b style="left:60%">6%</b></span>`],
+ best:['trending-up',`<svg class="nv-s" viewBox="0 0 120 36" aria-hidden="true"><path d="M2 32 C20 30 30 24 44 24 S70 14 84 12 104 6 118 3" fill="none" stroke-width="3" stroke-linecap="round"/><circle cx="118" cy="3" r="3.5"/></svg>`],
+ setup:['timer',`<span class="nv-t" aria-hidden="true"><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i></i></span>`],
+ credit:['coins',`<span class="nv-c" aria-hidden="true"><i>1</i><em>= 1 checked lead</em></span>`],
+ langs:['languages',`<span class="nv-l" lang="en" aria-hidden="true">${['AR','EN','ES','IT','DE','PL'].map(x=>`<i>${x}</i>`).join('')}</span>`],
+ search:['search',`<span class="nv-c" aria-hidden="true"><i>$0</i><em>until you choose</em></span>`]};
+export const nums=(keys,c='')=>`<div class="nmx${c?' '+c:''}" style="--n:${keys.length%3===0&&keys.length>3?3:Math.min(keys.length,4)}">${keys.map(k=>{const[v,l,n]=RG[k],[i,viz]=NV[k];return`<div><span class="nh">${ic(i)}<span>${l}</span></span><b>${v}</b><small>${n}</small><span class="nz">${viz}</span></div>`}).join('')}</div>`;
+export const numsSec=(t,keys,c='')=>sec(head(t,'Figures from ReachGo campaigns and data, December 2026.')+nums(keys),'nmd');
 
 // public research, each with its source
 const SRC={

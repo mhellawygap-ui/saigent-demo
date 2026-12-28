@@ -1,5 +1,7 @@
 // English text of the site and its Arabic. The build stops if a page uses English text that has no Arabic here.
 export const AR={
+"until you choose": "حتى تختار",
+"= 1 checked lead": "= عميل محتمل موثّق",
 "A partner network": "شبكة شركاء",
 "A person from the right team replies on working days. Rabeh can answer product questions straight away.": "يرد عليك شخص من الفريق المناسب في أيام العمل. ويستطيع رابح الإجابة عن أسئلة المنتج فورًا.",
 "A person replies on working days": "يرد شخص في أيام العمل",
