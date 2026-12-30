@@ -1,5 +1,11 @@
 // English text of the site and its Arabic. The build stops if a page uses English text that has no Arabic here.
 export const AR={
+"In 2026, Laoret reached more than 65 companies in Germany and turned more than 10% of them into customers. Teqneyat Group reached more than 12,000 people with a reply rate above 4%.": "في 2026، وصلت Laoret إلى أكثر من 65 شركة في ألمانيا، وحوّلت أكثر من 10% منها إلى عملاء. ووصلت مجموعة تقنيات إلى أكثر من 12,000 شخص بمعدل رد يزيد على 4%.",
+"Teqneyat Group reached more than 12,000 people in 2026 with a reply rate above 4%.": "وصلت مجموعة تقنيات إلى أكثر من 12,000 شخص خلال 2026 بمعدل رد يزيد على 4%.",
+"Bayantech met its sales target for 2026 with outreach run through ReachGo.": "حققت Bayantech هدف مبيعاتها لعام 2026 من خلال التواصل عبر ReachGo.",
+"Group outreach": "تواصل المجموعة",
+"Teqneyat Group": "مجموعة تقنيات",
+"Bayantech": "Bayantech",
 "or tell us about your market": "أو أخبرنا عن سوقك",
 "Continue with Microsoft": "المتابعة بحساب Microsoft",
 "Continue with Google": "المتابعة بحساب Google",
