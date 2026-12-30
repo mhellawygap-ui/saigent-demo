@@ -4,14 +4,14 @@ export const REVIEWS=[];
 import {VOICES} from './voices.mjs';export {VOICES};
 import {ic,arr} from './lib.mjs';import {h} from './parts.mjs';
 const T={en:{
- h:'Don’t take our word for it.|Test us for yourself.',p:'ReachGo is new, so we have no customer quotes to show yet. Here is what each team should hold us to during the trial.',big:'14',unit:'days',bl:'to judge us on your own market, in the proposed trial',
+ h:'Don’t take our word for it.|Test us for yourself.',p:'ReachGo is new, so we have no customer quotes to show yet. Here is what each team should hold us to during the trial.',big:'14',unit:'days',bl:'to judge us on your own market, in the free trial',
  rh:'What customers say|about ReachGo.',rp:'Every quote is real and published with the customer’s written approval.',more:'See reviews and trust',prev:'Previous',next:'Next',flip:'Show how to test it',
  j:[['Sales leader','trending-up','Are my reps talking to better buyers?','Pick 20 leads with a high fit score. Read the reason beside each one. Would you have called them?','20','leads to check by hand'],
  ['Founder','rocket','Can I do this without hiring?','Go from an empty account to a campaign that is ready to review, on your own.','7','steps from target to reply'],
  ['Agency owner','building-2','Can I show a client how it works?','Open any lead and show the score, the reason and the cost. Nothing should need explaining twice.','1','screen for score, reason and cost'],
  ['Marketing leader','languages','Does the Arabic sound like a person?','Write an Arabic and an English email from the same brief and ask an Arabic speaker on your team to read it aloud.','6','languages to write in']]},
 ar:{
- h:'لا تكتفِ بكلامنا.|جرّبنا بنفسك.',p:'ReachGo منتج جديد، وليس لدينا بعد آراء عملاء ننشرها. هذا ما يجب أن يحاسبنا عليه كل فريق خلال التجربة.',big:'14',unit:'يومًا',bl:'لتحكم علينا في سوقك أنت، ضمن التجربة المقترحة',
+ h:'لا تكتفِ بكلامنا.|جرّبنا بنفسك.',p:'ReachGo منتج جديد، وليس لدينا بعد آراء عملاء ننشرها. هذا ما يجب أن يحاسبنا عليه كل فريق خلال التجربة.',big:'14',unit:'يومًا',bl:'لتحكم علينا في سوقك أنت، ضمن التجربة المجانية',
  rh:'ماذا يقول العملاء|عن ReachGo.',rp:'كل رأي حقيقي ومنشور بموافقة العميل المكتوبة.',more:'الآراء والثقة',prev:'السابق',next:'التالي',flip:'كيف تختبر ذلك؟',
  j:[['قائد مبيعات','trending-up','هل يتحدث فريقي مع مشترين أفضل؟','اختر 20 عميلًا بدرجة ملاءمة عالية واقرأ السبب بجانب كل واحد. هل كنت ستتصل بهم؟','20','عميلًا تراجعهم بنفسك'],
  ['مؤسس شركة','rocket','هل أستطيع ذلك دون توظيف؟','ابدأ من حساب فارغ حتى حملة جاهزة للمراجعة، بمفردك.','7','خطوات من تحديد العميل إلى الرد'],
