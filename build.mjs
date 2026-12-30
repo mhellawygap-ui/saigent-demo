@@ -34,7 +34,7 @@ if(fs.existsSync('src/art/reviews')){fs.mkdirSync(D+'/img/reviews',{recursive:tr
 fs.mkdirSync(D+'/video',{recursive:true});for(const f of fs.readdirSync('src/video'))f.endsWith('.mp4')?fs.copyFileSync('src/video/'+f,`${D}/video/${f}`):await sharp('src/video/'+f).webp({quality:84}).toFile(`${D}/video/${f.replace('jpg','webp')}`);
 // official logo, rendered from vector at the original proportions
 for(const z of [32,180,512])await sharp('src/art/mark.png').resize(z,z).png().toFile(`${D}/icon-${z}.png`);
-await sharp('src/art/logo.png').resize({width:720}).webp({quality:90}).toFile(D+'/logo.webp');
+await sharp('src/art/logo.png').resize({width:720}).webp({quality:90}).toFile(D+'/logo.webp');await sharp('src/art/logo-white.png').resize({width:720}).webp({quality:90}).toFile(D+'/logo-white.webp');
 // keep crawlers out until management approves indexing
 fs.writeFileSync(D+'/robots.txt','User-agent: *\nDisallow: /\n');
 const F='node_modules/@fontsource-variable/';

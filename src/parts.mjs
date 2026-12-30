@@ -21,7 +21,7 @@ const layers=alt=>{const ar=/[\u0600-\u06FF]/.test(alt),L=(e,a)=>ar?a:e,N=x=>`<b
  return`<div class="ha" dir="ltr" role="img" aria-label="${alt}">${link}${pros}${camp}${rep}${pipe}${ver}<span style="--x:${P(x)};--y:${P(y)};--w:${P(w)};--d:-4"><i><img src="/img/hero/base.webp" width="${w}" height="${hh}" alt=""></i></span></div>`};
 export const hero=(o)=>{const t=`${o.eb?`<p class="eb">${o.eb}</p>`:''}${h(o.h,'h1')}<p class="lead">${o.p}</p>${o.cta??T()}${o.note?`<p class="note">${ic('circle-check')}${o.note}</p>`:''}`;
 // only the homepage has a picture; every inner page gets a short, centred opening
-return o.art?`<section class="hero"><div class="w"><div>${t}</div><div class="pic art">${layers(o.art)}</div></div></section>`:`<section class="hero hc"><div class="w">${t}</div></section>`};
+return o.pic?`<section class="hero"><div class="w"><div>${t}</div><div class="pic">${o.pic}</div></div></section>`:o.art?`<section class="hero"><div class="w"><div>${t}</div><div class="pic art">${layers(o.art)}</div></div></section>`:`<section class="hero hc"><div class="w">${t}</div></section>`};
 export const chip=(b,s,c='a',i='')=>`<div class="chip ${c}"><div class="r">${i}<div><b>${b}</b><span>${s}</span></div></div></div>`;
 export const sc=n=>`<span class="sc" style="--p:${n}%">${n}</span>`;
 export const pts=x=>`<ul class="pt">${x.map(([i,t,d])=>`<li><span class="ic">${ic(i)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>`;
