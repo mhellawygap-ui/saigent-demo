@@ -1,5 +1,13 @@
 // English text of the site and its Arabic. The build stops if a page uses English text that has no Arabic here.
 export const AR={
+"A free 30-minute call with our outreach team about the plan behind your campaigns, whether or not you use ReachGo yet.": "مكالمة مجانية مدتها 30 دقيقة مع فريق التواصل لدينا عن الخطة التي تقف خلف حملاتك، سواء كنت تستخدم ReachGo أم لا.",
+"Free · 30 minutes": "مجانًا · 30 دقيقة",
+"Pick a date, then a time. We confirm by email.": "اختر اليوم ثم الوقت. نؤكد الموعد بالبريد.",
+"Riyadh time (GMT+3)": "بتوقيت الرياض (GMT+3)",
+"Free": "مجانًا",
+"30 minutes": "30 دقيقة",
+"Free strategy consultation": "استشارة استراتيجية مجانية",
+"Pick a date and time": "اختر اليوم والوقت",
 "with our outreach team.": "مع فريق التواصل لدينا.",
 "You leave with next steps": "تخرج بخطوات واضحة",
 "Which markets, segments and messages to start with, in the GCC and beyond.": "بأي الأسواق والشرائح والرسائل تبدأ، في الخليج وخارجه.",
@@ -1950,7 +1958,6 @@ export const AR={
 "Person added with a checked work email": "شخص أُضيف ببريد عمل موثّق",
 "1 Credit": "رصيد واحد",
 "No email found, or it fails the check": "لم نجد البريد، أو لم يجتز الفحص",
-"Free": "مجاني",
 "Person already in your account": "شخص موجود في حسابك",
 "Re-checking an old email": "إعادة فحص بريد قديم",
 "Actions": "الإجراءات",
