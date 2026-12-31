@@ -32,7 +32,7 @@ export const two=(l,r,f='')=>`<div class="two ${f}"><div>${l}</div><div>${r}</di
 export const faq=(x,t='Common questions')=>sec(`<div class="faq"><div>${h(t)}</div><div>${x.map(([q,d])=>`<details><summary>${q}</summary><p>${d}</p></details>`).join('')}</div></div>`);
 export const card=(u,k,t,d,l='Explore')=>`<a class="pc" href="${u}">${k[0]==='<'?k:img(k,'',0,'')}<div><h3>${t}</h3><p>${d}</p><span class="lk">${l}${arr}</span></div></a>`;
 export const city=(u,k,t,d)=>`<a class="city" href="${u}">${img(k)}<div><h3>${t}</h3><p>${d}</p></div></a>`;
-export const end=(k='riyadh2',t='More conversations, a brighter tomorrow.',p='Outreach for a bigger tomorrow.',c)=>`<section class="end"><div class="w">${img(k,'',0,'')}<div class="in">${h(t)}<p>${p}</p>${c??`<div class="row">${a('/start','Start free trial')}${a('/demo','Book a demo','btn o')}</div>`}</div></div></section>`;
+export const end=(k='riyadh2',t='More conversations, a brighter tomorrow.',p='Outreach for a bigger tomorrow.',c)=>`<section class="end"><div class="w">${img(k,'',0,'')}<div class="in">${h(t)}<p>${p}</p>${c??`<div class="row">${a('/start','Start free trial')}${a('/demo','Book a demo','btn o')}</div><p class="ecn"><a href="/consultation">Need advice on strategy or pipeline? Book a consultation</a></p>`}</div></div></section>`;
 export const dm='';
 export const prev=m=>M[m]+dm;
 export const form=(L,opts)=>{const f=(k,n,t='text',c='',x='')=>`<label class="${c}" data-k="${k}">${k}<input name="${n}" type="${t}" ${x}></label>`,s=(k,n,o)=>`<label data-k="${k}">${k}<select name="${n}">${o.map(v=>Array.isArray(v)?`<option value="${v[0]}">${v[1]}</option>`:`<option>${v}</option>`).join('')}</select></label>`;

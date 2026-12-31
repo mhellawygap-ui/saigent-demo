@@ -1,10 +1,10 @@
-import {stories} from './rich.mjs';
+import {stories,talk} from './rich.mjs';
 import {videoPromo} from './videos.mjs';
 import {art,flow7} from './platform-art.mjs';import {home} from './home.mjs';import {tabsAr} from './screens-ar.mjs';import {flow,logos} from './flow.mjs';import {voices,reviews,badges,partners} from './reviews.mjs';
 import {a,h,head,hero,chip,sc,pts,ben,steps,sec,two,faq,city,card,end as E,form,ic,arr,img,M,composer} from './parts.mjs';
 import {APP} from './app.mjs';
 export const arPages=[];const add=(path,title,desc,...b)=>arPages.push({path,title,desc,body:b.join('')});
-const CTA=`<div class="row">${a('/ar/start','ابدأ تجربتك المجانية')}${a('/ar/demo','اطلب عرضًا توضيحيًا','btn o')}</div>`,NOTE='مجانًا لمدة 14 يومًا. وأول حملة جاهزة في ساعتين.';
+const CTA=`<div class="row">${a('/ar/start','ابدأ تجربتك المجانية')}${a('/ar/demo','اطلب عرضًا توضيحيًا','btn o')}</div><p class="ecn"><a href="/ar/consultation">تحتاج نصيحة في الاستراتيجية أو مسار المبيعات؟ احجز استشارة</a></p>`,NOTE='مجانًا لمدة 14 يومًا. وأول حملة جاهزة في ساعتين.';
 const end=(k='riyadh2')=>E(k,'محادثات أكثر، غدٌ أكثر إشراقًا.','تواصل خارجي لغدٍ أكبر.',CTA),Q='أسئلة شائعة',dm='';
 const sg=`<div class="sg" data-g="lang" style="margin-top:24px"><button type="button" data-v="ar" aria-pressed="true">العربية</button><button type="button" data-v="en" aria-pressed="false" lang="en">English</button></div>`;
 const S7=[['حدّد عميلك','من تريد أن تبيع له'],['ابحث عن الأشخاص','البحث مجاني'],['احصل على بريد موثّق','تدفع فقط عند العثور عليه'],['قيّم الملاءمة','من 0 إلى 100، مع السبب'],['اكتب بالذكاء الاصطناعي','بـ 6 لغات'],['أرسل بأمان','من صناديق بريدك أنت'],['تابع الردود والتقارير','في مكان واحد']];
@@ -27,6 +27,7 @@ markets:sec(head('ReachGo للشركات|في بلدك','تستخدم ReachGo م
 pricing:sec(two(h('باقات تناسب المؤسس|وفريق المبيعات الكبير')+`<p class="lead" style="margin-top:16px">سعر واحد للشركة كلها. تبدأ الباقات من 69 ريالًا شهريًا عند الدفع السنوي.</p><div class="row">${a('/ar/pricing','شاهد الأسعار')}${a('/ar/pricing/credits-actions','كيف يعمل الرصيد','btn o')}</div>`,img('founder','im'),'f'),'ice'),
 academy:sec(two(h('تعلّم استراتيجية السوق.|وابنِ مسار مبيعاتك.')+`<p class="lead" style="margin-top:16px">أكاديمية ReachGo تعليم مجاني وعملي في تسويق ومبيعات الشركات.</p><div class="row">${a('/ar/academy','تعلّم مجانًا')}${a('/ar/academy/templates','احصل على 4 قوالب مجانية','btn o')}</div>`,img('wb2','im')),'band'),
 partners:partners('ar','ice'),
+talk:talk('ar'),
 end:end()}));
 add('/ar/platform','المنصة','كل مزايا ReachGo: البحث والتحقق والتقييم والكتابة والإرسال والردود.',hero({eb:'المنصة',h:'من البحث إلى المحادثة.|في مساحة عمل واحدة.',p:'تجمع ReachGo بيانات التواصل والتحقق والكتابة والإرسال في مسار واحد يسهل على فريقك اتباعه.',img:'team3',note:NOTE,cta:CTA}),
 flow7('ar'),sec(head('تجوّل داخل المنتج','افتح كل شاشة لترى ما الذي تفعله فيها.')+tabsAr),

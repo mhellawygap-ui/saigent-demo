@@ -77,3 +77,4 @@
 .motion .ha .vl>i,.ha .hcd.vl>i{display:flex;align-items:center;gap:.8em;background:linear-gradient(135deg,#f2fbff,#e9fbf3)}.ha .vl .sh{width:2.3em;height:2.3em;color:#10b26b}.ha .vl b{font-size:1.5em;font-weight:800}
 .ha .lk{z-index:0}
 .ha .hcd .hh{display:flex}.ha .rgx circle+circle{animation:m-arc 1.4s 1.2s cubic-bezier(.3,0,.2,1) backwards}@keyframes m-arc{from{stroke-dasharray:0 251.3}}
+.motion .hd:has(.open>.dd):after{opacity:0;transition:opacity .15s}
